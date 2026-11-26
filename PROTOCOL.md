@@ -26,11 +26,13 @@ Le modèle ouvert ne change pas pendant la saison. Un nouveau modèle ouvre une 
 
 ## Environnement
 
-- Chaque essai part d'un VPS neuf et jetable, décrit dans `env/README.md` (Ubuntu 24.04, sans ffmpeg, sans Node), supprimé après l'essai.
-- Aucun secret sur la machine, sauf la connexion du harness testé.
-- Le harness tourne dans son mode le plus autonome (exécution des commandes sans demande de validation). C'est sans risque parce que la machine est jetable, et c'est la seule façon de mesurer l'autonomie.
-- Le dossier de travail est préparé par `scripts/prepare_workspace.sh <tâche>` sur une autre machine, puis copié. Il ne contient que les entrées de la tâche. Le dépôt du benchmark n'est jamais copié sur la machine de test.
+- Chaque harness est testé dans son **application desktop** (ou son interface principale s'il n'en a pas), sur le Mac de David (Apple M5 Pro, 64 Go). L'interface utilisée est notée dans le résultat.
+- Les essais tournent dans une **session macOS dédiée `bench`**, sans trousseau personnel, sans compte connecté sauf celui du harness testé, sans accès aux dossiers de David. Détail : `env/README.md`.
+- Les outils déjà installés sur le Mac (Homebrew, ffmpeg, Node, Python...) sont visibles par tous les harness. Ils sont relevés par `scripts/inventory.sh` avant chaque essai et joints au résultat. Le Mac n'est pas une machine vierge : la comparaison porte sur la même machine pour tous.
+- Le harness tourne dans son mode le plus autonome que l'application propose (exécution sans validation à chaque commande quand c'est possible). Le mode utilisé est noté dans le résultat.
+- Le dossier de travail est préparé par `scripts/prepare_workspace.sh <tâche>` depuis la session principale, puis copié dans la session `bench`. Il ne contient que les entrées de la tâche. Le dépôt du benchmark n'est jamais accessible depuis la session `bench`.
 - Les 3 tâches tournent dans 3 dossiers séparés, dans 3 sessions séparées du harness.
+- Les comptes du harness (abonnement, clé du modèle ouvert) sont propres au benchmark ou déconnectés après l'essai.
 
 ## Déroulé d'une tâche
 

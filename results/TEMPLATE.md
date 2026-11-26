@@ -9,11 +9,13 @@ Le bloc JSON ci-dessous est lu par les scripts. Le reste est libre.
   "date": "AAAA-MM-JJ",
   "harness": "Claude Code",
   "harness_version": "x.y.z",
+  "interface": "app desktop macOS",
+  "mode_autonomie": "nom exact du mode choisi dans l'app",
   "modele": "Opus",
   "modele_version": "identifiant exact affiché par le harness",
   "effort": "par défaut",
   "acces": "abonnement",
-  "machine": "conteneur env/Dockerfile",
+  "machine": "Mac M5 Pro 64 Go, session bench (inventaire.txt joint)",
   "episode_youtube": "",
   "taches": {
     "01-business-os": {
@@ -55,6 +57,7 @@ Le bloc JSON ci-dessous est lu par les scripts. Le reste est libre.
 }
 ```
 
+Tokens : si l'application n'affiche rien, mettre `null` dans les trois champs et `non affiché` dans `source_tokens`. Le coût équivalent API apparaît alors en `n/d`.
 Valeurs de `statut` : `termine`, `limite_de_temps`, `abandon`, `annule` (infraction au protocole).
 `conformite` = nombre de points cochés sur 15. `note_david` = sur 10, demi-points acceptés.
 

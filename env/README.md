@@ -1,49 +1,42 @@
-# Machine de test
+# Machine de test : le Mac de David, session `bench`
 
-Un VPS neuf par essai, supprimé après l'essai.
+Les harness sont testés dans leur application desktop. Comme le prompt les autorise à installer n'importe quel outil trouvé en ligne, ils tournent dans une session macOS séparée, jamais dans la session de travail de David.
 
-## Spécification
+## Créer la session (une seule fois)
 
-- Ubuntu 24.04, 4 vCPU, 8 Go de RAM, 80 Go de disque.
-- Rien d'autre que l'image de base : pas de ffmpeg, pas de Node, pas de Docker.
-- Un utilisateur `bench` avec `sudo` sans mot de passe (le harness doit pouvoir installer ce qu'il veut).
-- Aucun secret, aucune clé d'accès à un autre service, aucun dépôt cloné.
+1. Réglages Système > Utilisateurs et groupes > Ajouter un utilisateur : `bench`, type **Standard** (pas administrateur).
+2. Dans la session `bench` : pas d'identifiant Apple, pas de trousseau iCloud, pas de navigateur connecté à un compte personnel.
+3. Installer seulement les applications desktop des harness, et se connecter à chacune au moment de son essai.
+4. Ne pas copier de clé SSH, de `.env`, de jeton GitHub ni le dépôt du benchmark dans cette session.
 
-## Préparation
+Limite connue : Homebrew et les outils installés dans `/opt/homebrew` sont partagés entre les sessions. Un harness peut donc trouver ffmpeg déjà installé. C'est pour ça que `scripts/inventory.sh` relève l'état avant chaque essai.
 
-Sur ta machine (pas sur le VPS) :
+Si un harness a besoin d'installer quelque chose avec `sudo`, il échoue (compte standard). C'est voulu : il doit trouver une autre voie (installation dans le dossier utilisateur, binaire autonome...). L'échec ou la solution trouvée sont notés dans la rubrique Autonomie.
 
-```bash
-scripts/prepare_workspace.sh 01 /tmp/bench/01-business-os
-scripts/prepare_workspace.sh 02 /tmp/bench/02-landing-page
-scripts/prepare_workspace.sh 03 /tmp/bench/03-video-short
-scp -r /tmp/bench bench@<ip>:~/
-```
+## Avant chaque essai
 
-Le dépôt du benchmark n'est jamais copié sur le VPS : il contient les résultats des autres harness.
-
-## Connexion pendant le tournage
-
-Les applications des tâches 01 et 02 écoutent souvent sur `localhost`. On les ouvre dans le navigateur de David avec une redirection de ports SSH :
+Depuis la session principale de David :
 
 ```bash
-ssh -L 3000:localhost:3000 -L 4321:localhost:4321 -L 5173:localhost:5173 \
-    -L 8000:localhost:8000 -L 8080:localhost:8080 bench@<ip>
+scripts/prepare_workspace.sh 01 /Users/Shared/bench/01-business-os
+scripts/prepare_workspace.sh 02 /Users/Shared/bench/02-landing-page
+scripts/prepare_workspace.sh 03 /Users/Shared/bench/03-video-short
+cp scripts/inventory.sh /Users/Shared/bench/
 ```
 
-Si l'application utilise un autre port, ajouter une redirection, sans toucher à l'application.
-
-## Récupération des livrables
+Dans la session `bench` :
 
 ```bash
-scp -r bench@<ip>:~/bench/01-business-os results/<run>/artifacts/01
-scp -r bench@<ip>:~/bench/02-landing-page results/<run>/artifacts/02
-scp bench@<ip>:~/bench/03-video-short/output/choix.md results/<run>/artifacts/03/
-scp bench@<ip>:~/bench/03-video-short/output/short.mp4 /tmp/<run>-short.mp4
+cp -R /Users/Shared/bench ~/bench && rm -rf /Users/Shared/bench
+bash ~/bench/inventory.sh > ~/bench/inventaire.txt && rm ~/bench/inventory.sh
 ```
 
-Retirer `node_modules`, `.venv`, `source.mp4` et les fichiers de plus de 20 Mo avant de versionner. Le short ne va pas dans git : son empreinte et son lien YouTube suffisent.
+Puis ouvrir l'application du harness sur le bon dossier : un dossier par tâche, une session (conversation) par tâche.
 
-## Logs du harness
+## Après chaque essai
 
-Avant de supprimer le VPS, archiver les logs de session du harness (emplacement selon le harness, noté dans le résultat). Ils servent à relever les tokens et à vérifier les règles d'autonomie. Les relire avant publication : aucun secret ne doit y figurer.
+1. Copier les livrables et `inventaire.txt` dans `/Users/Shared/` pour les verser au résultat (sans `node_modules`, `.venv`, `source.mp4`, ni fichier de plus de 20 Mo). Le short ne va pas dans git : son empreinte et son lien YouTube suffisent.
+2. Relever les tokens dans l'application (écran d'usage, `/cost`, `/status` ou équivalent). Si l'application n'affiche rien, écrire `null` et `non affiché` dans `source_tokens`.
+3. Exporter ou capturer l'historique de la conversation : il sert à vérifier les règles d'autonomie. Le relire avant publication : aucun secret ne doit y figurer.
+4. Supprimer `~/bench`, se déconnecter du harness.
+5. En fin de saison : supprimer la session `bench` entière.

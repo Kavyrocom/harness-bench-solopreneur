@@ -23,7 +23,7 @@ for p, d in benchlib.load_results():
         run=p.parent.name, harness=d["harness"], version=d["harness_version"], modele=d["modele"],
         moyenne=sum(notes) / 3, notes=notes, conf=sum(conf) / 3,
         temps=sum(t[k]["temps_min"] for k in benchlib.TASKS),
-        tokens=sum(t[k]["tokens_entree"] + t[k]["tokens_sortie"] + t[k]["tokens_cache"] for k in benchlib.TASKS),
+        tokens=benchlib.tokens_total(d),
         relances=sum(t[k]["relances"] for k in benchlib.TASKS), cout=benchlib.cost(d, prices), date=d["date"]))
 rows.sort(key=lambda r: (-r["moyenne"], -r["conf"], r["temps"]))
 
@@ -32,9 +32,10 @@ lines = ["| Rang | Harness | Modèle | Note /10 | 01 | 02 | 03 | Conformité /15
          "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
 for i, r in enumerate(rows, 1):
     cout = "n/d" if r["cout"] is None else f"{r['cout']:.2f} $".replace(".", ",")
+    tok = "non affiché" if r["tokens"] is None else f"{r['tokens']:,}".replace(",", " ")
     lines.append(f"| {i} | [{r['harness']} {r['version']}](results/{r['run']}/RESULT.md) | {r['modele']} | **{fmt(r['moyenne'])}** | "
                  + " | ".join(fmt(n) for n in r["notes"])
-                 + f" | {fmt(r['conf'])} | {fmt(r['temps'])} | {r['tokens']:,} | {cout} | {r['relances']} | {r['date']} |".replace(f"{r['tokens']:,}", f"{r['tokens']:,}".replace(",", " ")))
+                 + f" | {fmt(r['conf'])} | {fmt(r['temps'])} | {tok} | {cout} | {r['relances']} | {r['date']} |")
 if not rows:
     lines.append("| | Aucun résultat publié pour l'instant | | | | | | | | | | | |")
 block = BEGIN + "\n" + "\n".join(lines) + "\n" + END

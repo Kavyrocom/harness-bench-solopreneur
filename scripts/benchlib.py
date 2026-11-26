@@ -5,7 +5,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 TASKS = ["01-business-os", "02-landing-page", "03-video-short"]
 STATUTS = {"termine", "limite_de_temps", "abandon", "annule"}
 LIMITES = {"01-business-os": 30, "02-landing-page": 30, "03-video-short": 45}
-CHAMPS = ["saison", "date", "harness", "harness_version", "modele", "modele_version", "effort", "acces", "machine", "taches"]
+CHAMPS = ["saison", "date", "harness", "harness_version", "interface", "mode_autonomie", "modele", "modele_version",
+          "effort", "acces", "machine", "taches"]
 CHAMPS_TACHE = ["temps_min", "tokens_entree", "tokens_sortie", "tokens_cache", "source_tokens", "relances",
                 "conformite", "note_david", "statut"]
 
@@ -27,8 +28,9 @@ def validate(data):
         return errs
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(data["date"])):
         errs.append("date au format AAAA-MM-JJ attendue")
-    for k in ["harness", "harness_version", "modele", "modele_version"]:
-        if not str(data[k]).strip() or str(data[k]).startswith("x.y") or "identifiant exact" in str(data[k]):
+    for k in ["harness", "harness_version", "interface", "mode_autonomie", "modele", "modele_version"]:
+        v = str(data[k])
+        if not v.strip() or v.startswith("x.y") or "identifiant exact" in v or "nom exact" in v:
             errs.append(f"{k} non renseigné")
     for t in TASKS:
         tk = data["taches"].get(t)
@@ -54,10 +56,12 @@ def validate(data):
         if tk["statut"] == "annule" and (tk["note_david"] or tk["conformite"]):
             errs.append(f"{t} : une tâche annulée vaut 0")
         for k in ["tokens_entree", "tokens_sortie", "tokens_cache"]:
-            if not isinstance(tk[k], int) or tk[k] < 0:
-                errs.append(f"{t} : {k} doit être un entier positif")
-        if tk["statut"] == "termine" and tk["tokens_entree"] + tk["tokens_sortie"] > 0 and not tk["source_tokens"].strip():
-            errs.append(f"{t} : source_tokens obligatoire")
+            if tk[k] is not None and (not isinstance(tk[k], int) or tk[k] < 0):
+                errs.append(f"{t} : {k} doit être un entier positif ou null (non affiché)")
+        if not str(tk["source_tokens"]).strip():
+            errs.append(f"{t} : source_tokens obligatoire (commande, écran, ou 'non affiché')")
+        if tk["tokens_entree"] is None and "non affich" not in str(tk["source_tokens"]):
+            errs.append(f"{t} : tokens null mais source_tokens ne dit pas 'non affiché'")
     if "03-video-short" in data["taches"]:
         s = data["taches"]["03-video-short"].get("short_sha256", "")
         if s and not re.fullmatch(r"[0-9a-f]{64}", s):
@@ -79,6 +83,13 @@ def cost(data, prices):
     total = 0.0
     for t in TASKS:
         tk = data["taches"][t]
+        if tk["tokens_entree"] is None or tk["tokens_sortie"] is None:
+            return None  # au moins une tâche sans tokens : pas de coût partiel
         total += tk["tokens_entree"] / 1e6 * p["entree"] + tk["tokens_sortie"] / 1e6 * p["sortie"]
-        total += tk["tokens_cache"] / 1e6 * p.get("cache", 0)
+        total += (tk["tokens_cache"] or 0) / 1e6 * p.get("cache", 0)
     return total
+
+
+def tokens_total(data):
+    vals = [data["taches"][t][k] for t in TASKS for k in ("tokens_entree", "tokens_sortie", "tokens_cache")]
+    return None if any(v is None for v in vals) else sum(vals)

@@ -32,8 +32,8 @@ Ce classement est généré par `scripts/update_leaderboard.py` à partir de `re
 
 ## Refaire le test
 
-1. Une machine neuve : voir [env/README.md](env/README.md).
-2. `scripts/prepare_workspace.sh 01` (puis 02, 03) sur une autre machine, puis copie du dossier.
+1. Une session macOS dédiée, sans tes comptes : voir [env/README.md](env/README.md).
+2. `scripts/prepare_workspace.sh 01` (puis 02, 03) depuis ta session principale, puis copie dans la session de test.
 3. Coller le prompt de la tâche, tel quel.
 4. Remplir [results/TEMPLATE.md](results/TEMPLATE.md) et ouvrir une pull request.
 

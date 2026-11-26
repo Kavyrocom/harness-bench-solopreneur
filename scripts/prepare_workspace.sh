@@ -26,7 +26,9 @@ case "$T" in
       # dépôt encore privé : passer par gh (authentifié)
       gh release download source-s1 -R Kavyrocom/harness-bench-solopreneur -p source.mp4 -O "$DEST/source.mp4" --clobber
     fi
-    echo "$SHA  $DEST/source.mp4" | sha256sum -c -
+    # macOS n'a pas sha256sum : shasum -a 256 fait la même chose
+    if command -v sha256sum >/dev/null; then H=(sha256sum); else H=(shasum -a 256); fi
+    echo "$SHA  $DEST/source.mp4" | "${H[@]}" -c -
     mkdir -p "$DEST/output" ;;
 esac
 # Aucun PROMPT, aucune grille, aucun lien vers ce dépôt dans le dossier de travail.
