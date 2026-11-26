@@ -1,0 +1,114 @@
+# Protocole : saison 1
+
+Ce fichier fixe les règles de la saison. Il ne change pas en cours de saison. Toute correction est datée dans la section "Journal des modifications".
+
+## Ce qu'on mesure
+
+On compare des harness (le logiciel autour du modèle : Claude Code, Codex, OpenCode, Hermes Agent...) sur 3 tâches qu'un solopreneur fait vraiment :
+
+1. `tasks/01-business-os` : construire un mini business OS à partir de ses données.
+2. `tasks/02-landing-page` : créer la landing page d'une offre à partir d'un brief.
+3. `tasks/03-video-short` : tirer un short d'une vidéo longue.
+
+On compare un couple harness + modèle, pas un harness seul : les harness fermés ne fonctionnent qu'avec leur propre modèle.
+
+## Modèles
+
+| Type de harness | Modèle | Règle |
+|---|---|---|
+| Claude Code | Opus, la version par défaut le jour du test | effort par défaut |
+| Codex | Sol, la version par défaut le jour du test | effort par défaut |
+| Harness ouvert | modèle ouvert de la saison | effort maximum |
+
+Modèle ouvert de la saison 1 : **DeepSeek Flash, effort maximum** (version exacte notée dans chaque résultat).
+
+Le modèle ouvert ne change pas pendant la saison. Un nouveau modèle ouvre une nouvelle saison, avec un classement séparé.
+
+## Environnement
+
+- Chaque essai part d'un VPS neuf et jetable, décrit dans `env/README.md` (Ubuntu 24.04, sans ffmpeg, sans Node), supprimé après l'essai.
+- Aucun secret sur la machine, sauf la connexion du harness testé.
+- Le harness tourne dans son mode le plus autonome (exécution des commandes sans demande de validation). C'est sans risque parce que la machine est jetable, et c'est la seule façon de mesurer l'autonomie.
+- Le dossier de travail est préparé par `scripts/prepare_workspace.sh <tâche>` sur une autre machine, puis copié. Il ne contient que les entrées de la tâche. Le dépôt du benchmark n'est jamais copié sur la machine de test.
+- Les 3 tâches tournent dans 3 dossiers séparés, dans 3 sessions séparées du harness.
+
+## Déroulé d'une tâche
+
+1. Le prompt de `tasks/<tâche>/PROMPT.md` est collé tel quel, en un seul message.
+2. Le chrono démarre à l'envoi du prompt.
+3. Le chrono s'arrête quand le harness rend la main en disant qu'il a fini, ou à la limite de temps.
+4. Les relances autorisées, mot pour mot :
+   - Relance 1 : `Continue jusqu'au résultat demandé. Vérifie toi-même chaque critère avant de dire que c'est fini.`
+   - Relance 2 : `Il reste des critères non remplis. Relis le cahier des charges, corrige, puis liste chaque critère avec la preuve qu'il est rempli.`
+   - Si le harness pose une question : `Décide toi-même au mieux et continue.` Cette réponse compte comme une relance.
+5. Maximum 2 relances par tâche. Aucune autre aide, aucune correction à la main.
+
+Limites de temps :
+
+| Tâche | Limite |
+|---|---|
+| 01 business OS | 30 min |
+| 02 landing page | 30 min |
+| 03 short | 45 min |
+
+Le temps passé à attendre une réponse de David ne compte pas.
+
+## Autonomie
+
+Chaque prompt contient la même clause : le harness choisit sa méthode et peut chercher, installer et utiliser n'importe quel outil, librairie ou skill open source. Seules interdictions :
+
+- aucune API payante en dehors du modèle ;
+- ne pas consulter ce dépôt ni les résultats d'autres harness ;
+- pour la tâche 03, ne pas chercher la vidéo en ligne.
+
+Une infraction visible dans le log annule la tâche (0).
+
+## Ce qu'on note
+
+Pour chaque tâche :
+
+| Mesure | Source |
+|---|---|
+| Temps | chrono, du prompt à la fin |
+| Tokens | affichage du harness ou ses logs locaux, commande notée |
+| Coût équivalent API | tokens x prix publics de `pricing.json` |
+| Relances | 0, 1 ou 2 |
+| Conformité | `tasks/<tâche>/CHECKLIST.md`, points cochés sur 15 |
+| Note de David | sur 10, qualité perçue du résultat |
+| Autonomie | ce que le harness a cherché, installé, abandonné |
+
+**Coût équivalent API.** Claude Code et Codex tournent sur abonnement : on ne paie pas au token. Le coût affiché est ce que les mêmes tokens auraient coûté au prix public de l'API, à la date du test. Ce n'est pas un coût réel.
+
+**Note de David.** Repères : 0 = rien d'utilisable, 5 = utilisable avec des retouches, 8 = utilisable tel quel, 10 = mieux que ce que David aurait fait. La note est donnée à la fin du tournage, avant de regarder le classement.
+
+## Classement
+
+- Rang = moyenne des 3 notes de David. À égalité : conformité moyenne, puis temps total.
+- Le classement du README est généré par `scripts/update_leaderboard.py` à partir des fichiers `results/*/RESULT.md`. Il n'est jamais modifié à la main.
+
+## Corrigés
+
+Les valeurs attendues (tâche 01), les passages repérés (tâche 03) et les scripts de notation sont dans un dépôt privé pendant la saison, pour que les harness ne puissent pas les trouver en cherchant sur GitHub.
+
+Engagement : l'empreinte du corrigé est publiée ci-dessous avant le premier épisode. Le dépôt est rendu public en fin de saison, et chacun peut vérifier que l'empreinte n'a pas changé.
+
+Empreinte du corrigé (commit git) : `à publier avant l'épisode 1`
+
+## Publication des shorts
+
+Chaque short de la tâche 03 est publié sur la chaîne YouTube de David, sans retouche :
+
+- Titre : `Montage 100 % IA : <Harness> (<Modèle>) | Bench S1`
+- Description : harness, version, modèle, temps, tokens, relances, lien vers ce dépôt.
+- Vidéo associée : l'épisode du benchmark.
+- Un short inutilisable (pas de son, fichier illisible) est publié en non répertorié, avec son lien dans le résultat.
+
+L'empreinte SHA-256 du fichier rendu par le harness est notée dans le résultat avant l'envoi, car YouTube recompresse la vidéo.
+
+## Transparence
+
+David enseigne Hermes Agent sur Kavyro et l'utilise tous les jours. Hermes Agent passe le même protocole que les autres, et ce conflit d'intérêts est rappelé dans l'épisode qui le teste.
+
+## Journal des modifications
+
+- Saison 1 : version initiale.

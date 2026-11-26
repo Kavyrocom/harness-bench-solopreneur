@@ -1,0 +1,48 @@
+# Harness Bench Solopreneur
+
+Quel harness IA fait vraiment le travail d'un solopreneur ?
+
+On prend un harness (Claude Code, Codex, OpenCode, Hermes Agent...), on lui donne 3 tâches du quotidien d'un indépendant, toujours les mêmes, et on regarde ce qu'il livre. Chaque essai est filmé sans préparation et publié sur la chaîne YouTube de [David Schkiwisk](https://www.youtube.com/@davidschk).
+
+Les prompts, les données, les règles et les résultats sont ici, pour que chacun puisse refaire le test et vérifier les chiffres.
+
+## Les 3 tâches
+
+| Tâche | Ce que le harness doit livrer | Limite |
+|---|---|---|
+| [01 business OS](tasks/01-business-os/PROMPT.md) | une appli de pilotage (CA, impayés, pipeline, clients, tâches) à partir de vrais fichiers CSV | 30 min |
+| [02 landing page](tasks/02-landing-page/PROMPT.md) | la page de vente d'une offre, avec un formulaire qui fonctionne | 30 min |
+| [03 short vidéo](tasks/03-video-short/PROMPT.md) | un short vertical sous-titré, tiré d'une vidéo longue | 45 min |
+
+Le harness choisit sa méthode : il peut chercher et installer n'importe quel outil open source. Règles complètes : [PROTOCOL.md](PROTOCOL.md).
+
+## Classement saison 1
+
+Modèles : Opus pour Claude Code, Sol pour Codex, DeepSeek Flash (effort maximum) pour les harness ouverts.
+
+<!-- LEADERBOARD:BEGIN -->
+| Rang | Harness | Modèle | Note /10 | 01 | 02 | 03 | Conformité /15 | Temps (min) | Tokens | Coût équiv. API | Relances | Date |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| | Aucun résultat publié pour l'instant | | | | | | | | | | | |
+<!-- LEADERBOARD:END -->
+
+Note /10 = moyenne des notes de David sur les 3 tâches. Conformité = points de la grille cochés (sur 15). Le coût équivalent API est ce que les tokens auraient coûté au prix public : ce n'est pas le coût réel d'un abonnement.
+
+Ce classement est généré par `scripts/update_leaderboard.py` à partir de `results/`. Il n'est jamais modifié à la main.
+
+## Refaire le test
+
+1. Une machine neuve : voir [env/README.md](env/README.md).
+2. `scripts/prepare_workspace.sh 01` (puis 02, 03) sur une autre machine, puis copie du dossier.
+3. Coller le prompt de la tâche, tel quel.
+4. Remplir [results/TEMPLATE.md](results/TEMPLATE.md) et ouvrir une pull request.
+
+## Transparence
+
+David enseigne Hermes Agent sur [Kavyro](https://kavyro.com) et l'utilise tous les jours. Hermes Agent passe exactement le même protocole que les autres. Les corrigés sont privés pendant la saison pour que les harness ne puissent pas les trouver en ligne ; leur empreinte est publiée d'avance dans le protocole.
+
+Les entreprises, personnes et données de ce dépôt sont fictives.
+
+## Licence
+
+Code : MIT. Données, prompts et textes : CC BY 4.0. Vidéo source de la tâche 03 : tous droits réservés, fournie pour le benchmark uniquement.

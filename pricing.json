@@ -1,0 +1,4 @@
+{
+  "_lisez_moi": "Prix publics API en dollars US par million de tokens. Saisis le jour du test avec leur source et leur date, jamais de mémoire. Clé = modele_version du résultat.",
+  "prix": {}
+}
