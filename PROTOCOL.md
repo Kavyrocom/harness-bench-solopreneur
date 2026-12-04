@@ -4,11 +4,13 @@ Ce fichier fixe les règles de la saison. Il ne change pas en cours de saison. T
 
 ## Ce qu'on mesure
 
-On compare des harness (le logiciel autour du modèle : Claude Code, Codex, OpenCode, Hermes Agent...) sur 3 tâches qu'un solopreneur fait vraiment :
+On compare des harness (le logiciel autour du modèle) sur 3 tâches qu'un solopreneur fait vraiment :
 
 1. `tasks/01-business-os` : construire un mini business OS à partir de ses données.
 2. `tasks/02-landing-page` : créer la landing page d'une offre à partir d'un brief.
 3. `tasks/03-video-short` : tirer un short d'une vidéo longue.
+
+Saison 1 : harness agentiques généralistes, ceux qu'un entrepreneur utilise au quotidien. Hermes Agent (version desktop) sert de base de référence ; côté Anthropic, Claude Duet ; côté OpenAI, ChatGPT Dots, si l'accès est disponible. D'autres harness généralistes peuvent rejoindre la saison, le programme peut changer. Saison 2 (à confirmer) : harness de code (Claude Code, Codex, OpenCode).
 
 On compare un couple harness + modèle, pas un harness seul : les harness fermés ne fonctionnent qu'avec leur propre modèle.
 
@@ -16,8 +18,8 @@ On compare un couple harness + modèle, pas un harness seul : les harness fermé
 
 | Type de harness | Modèle | Règle |
 |---|---|---|
-| Claude Code | Opus, la version par défaut le jour du test | effort par défaut |
-| Codex | Sol, la version par défaut le jour du test | effort par défaut |
+| Harness fermé, éditeur Anthropic | gamme Opus, version par défaut le jour du test | effort par défaut |
+| Harness fermé, éditeur OpenAI | gamme Sol, version par défaut le jour du test | effort par défaut |
 | Harness ouvert | modèle ouvert de la saison, de taille comparable | effort maximum |
 
 Les harness fermés tournent avec le gros modèle de leur éditeur. Les harness ouverts acceptent n'importe quel modèle : on leur donne un modèle ouvert de taille comparable, pour que l'écart mesuré vienne du harness et pas du modèle.
@@ -75,7 +77,7 @@ Pour chaque tâche :
 | Note de David | sur 10, qualité perçue du résultat |
 | Autonomie | ce que le harness a cherché, installé, abandonné |
 
-**Coût équivalent API.** Claude Code et Codex tournent sur abonnement : on ne paie pas au token. Le coût affiché est ce que les mêmes tokens auraient coûté au prix public de l'API, à la date du test. Ce n'est pas un coût réel.
+**Coût équivalent API.** Les harness fermés tournent sur abonnement : on ne paie pas au token. Le coût affiché est ce que les mêmes tokens auraient coûté au prix public de l'API, à la date du test. Ce n'est pas un coût réel.
 
 **Note de David.** C'est la mesure principale : la qualité du résultat livré. Repères : 0 = rien d'utilisable, 5 = utilisable avec des retouches, 8 = utilisable tel quel, 10 = mieux que ce que David aurait fait. Le temps mis entre dans la note (un résultat juste mais très lent vaut moins pour un solopreneur). La note est donnée à la fin du tournage, avant de regarder le classement.
 
@@ -111,3 +113,4 @@ David enseigne Hermes Agent sur Kavyro et l'utilise tous les jours. Hermes Agent
 
 - Saison 1 : version initiale.
 - 04/12/2026, avant le premier essai : plus de limite de temps annoncée (temps mesuré et pris en compte, plafond de sécurité de 2 h) ; modèle ouvert de la saison : Kimi K3.1 Pro au lieu de DeepSeek Flash.
+- 04/12/2026, avant le premier essai : saison 1 recentrée sur les harness agentiques généralistes (Hermes Agent, Claude Duet, ChatGPT Dots) ; les harness de code (Claude Code, Codex, OpenCode) passent en saison 2, à confirmer.

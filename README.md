@@ -2,7 +2,7 @@
 
 Quel harness IA fait vraiment le travail d'un solopreneur ?
 
-On prend un harness (Claude Code, Codex, OpenCode, Hermes Agent...), on lui donne 3 tâches du quotidien d'un indépendant, toujours les mêmes, et on regarde ce qu'il livre. Chaque essai est filmé sans préparation et publié sur la chaîne YouTube de [David Schkiwisk](https://www.youtube.com/@davidschk).
+On prend un harness agentique généraliste (Hermes Agent en version desktop comme base de référence, Claude Duet côté Anthropic, ChatGPT Dots côté OpenAI si l'accès est disponible, et d'autres selon le programme), on lui donne 3 tâches du quotidien d'un indépendant, toujours les mêmes, et on regarde ce qu'il livre. Chaque essai est filmé sans préparation et publié sur la chaîne YouTube de [David Schkiwisk](https://www.youtube.com/@davidschk).
 
 Les prompts, les données, les règles et les résultats sont ici, pour que chacun puisse refaire le test et vérifier les chiffres.
 
@@ -18,7 +18,11 @@ Le harness choisit sa méthode : il peut chercher et installer n'importe quel ou
 
 ## Classement saison 1
 
-Modèles : Opus pour Claude Code, Sol pour Codex, Kimi K3.1 Pro (effort maximum) pour les harness ouverts.
+Saison 1 : harness agentiques généralistes, ceux qu'un entrepreneur utilise au quotidien.
+
+Modèles : chaque harness fermé tourne avec le modèle de son éditeur, la gamme Opus chez Anthropic et la gamme Sol chez OpenAI, à la version par défaut le jour du test ; Kimi K3.1 Pro (effort maximum) pour les harness ouverts.
+
+Saison 2 (à confirmer) : harness de code (Claude Code, Codex, OpenCode).
 
 <!-- LEADERBOARD:BEGIN -->
 | Rang | Harness | Modèle | Note /10 | 01 | 02 | 03 | Conformité /15 | Temps (min) | Tokens | Coût équiv. API | Relances | Date |
