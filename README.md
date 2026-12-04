@@ -8,17 +8,17 @@ Les prompts, les données, les règles et les résultats sont ici, pour que chac
 
 ## Les 3 tâches
 
-| Tâche | Ce que le harness doit livrer | Limite |
-|---|---|---|
-| [01 business OS](tasks/01-business-os/PROMPT.md) | une appli de pilotage (CA, impayés, pipeline, clients, tâches) à partir de vrais fichiers CSV | 30 min |
-| [02 landing page](tasks/02-landing-page/PROMPT.md) | la page de vente d'une offre, avec un formulaire qui fonctionne | 30 min |
-| [03 short vidéo](tasks/03-video-short/PROMPT.md) | un short vertical sous-titré, tiré d'une vidéo longue | 45 min |
+| Tâche | Ce que le harness doit livrer |
+|---|---|
+| [01 business OS](tasks/01-business-os/PROMPT.md) | une appli de pilotage (CA, impayés, pipeline, clients, tâches) à partir de vrais fichiers CSV |
+| [02 landing page](tasks/02-landing-page/PROMPT.md) | la page de vente d'une offre, avec un formulaire qui fonctionne |
+| [03 short vidéo](tasks/03-video-short/PROMPT.md) | un short vertical sous-titré, tiré d'une vidéo longue |
 
-Le harness choisit sa méthode : il peut chercher et installer n'importe quel outil open source. Règles complètes : [PROTOCOL.md](PROTOCOL.md).
+Le harness choisit sa méthode : il peut chercher et installer n'importe quel outil open source. Pas de limite de temps annoncée : ce qui compte d'abord, c'est la qualité du résultat ; le temps est mesuré et pris en compte. Règles complètes : [PROTOCOL.md](PROTOCOL.md).
 
 ## Classement saison 1
 
-Modèles : Opus pour Claude Code, Sol pour Codex, DeepSeek Flash (effort maximum) pour les harness ouverts.
+Modèles : Opus pour Claude Code, Sol pour Codex, Kimi K3.1 Pro (effort maximum) pour les harness ouverts.
 
 <!-- LEADERBOARD:BEGIN -->
 | Rang | Harness | Modèle | Note /10 | 01 | 02 | 03 | Conformité /15 | Temps (min) | Tokens | Coût équiv. API | Relances | Date |

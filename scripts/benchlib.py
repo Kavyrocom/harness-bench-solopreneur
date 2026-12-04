@@ -3,8 +3,8 @@ import json, re, pathlib
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TASKS = ["01-business-os", "02-landing-page", "03-video-short"]
-STATUTS = {"termine", "limite_de_temps", "abandon", "annule"}
-LIMITES = {"01-business-os": 30, "02-landing-page": 30, "03-video-short": 45}
+STATUTS = {"termine", "plafond", "abandon", "annule"}
+PLAFOND_MIN = 120  # plafond de sécurité par tâche, pas une limite annoncée
 CHAMPS = ["saison", "date", "harness", "harness_version", "interface", "mode_autonomie", "modele", "modele_version",
           "effort", "acces", "machine", "taches"]
 CHAMPS_TACHE = ["temps_min", "tokens_entree", "tokens_sortie", "tokens_cache", "source_tokens", "relances",
@@ -51,8 +51,8 @@ def validate(data):
         n = tk["note_david"]
         if not (0 <= n <= 10) or (n * 2) != int(n * 2):
             errs.append(f"{t} : note hors 0..10 ou pas un demi-point")
-        if tk["temps_min"] < 0 or tk["temps_min"] > LIMITES[t] + 0.5:
-            errs.append(f"{t} : temps au-delà de la limite ({LIMITES[t]} min)")
+        if tk["temps_min"] < 0 or tk["temps_min"] > PLAFOND_MIN + 0.5:
+            errs.append(f"{t} : temps au-delà du plafond de sécurité ({PLAFOND_MIN} min)")
         if tk["statut"] == "annule" and (tk["note_david"] or tk["conformite"]):
             errs.append(f"{t} : une tâche annulée vaut 0")
         for k in ["tokens_entree", "tokens_sortie", "tokens_cache"]:

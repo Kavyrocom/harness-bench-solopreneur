@@ -58,7 +58,7 @@ Le bloc JSON ci-dessous est lu par les scripts. Le reste est libre.
 ```
 
 Tokens : si l'application n'affiche rien, mettre `null` dans les trois champs et `non affiché` dans `source_tokens`. Le coût équivalent API apparaît alors en `n/d`.
-Valeurs de `statut` : `termine`, `limite_de_temps`, `abandon`, `annule` (infraction au protocole).
+Valeurs de `statut` : `termine`, `plafond` (arrêt au plafond de sécurité de 2 h), `abandon`, `annule` (infraction au protocole).
 `conformite` = nombre de points cochés sur 15. `note_david` = sur 10, demi-points acceptés.
 
 ## Points cochés

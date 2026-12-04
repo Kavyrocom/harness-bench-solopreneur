@@ -18,9 +18,11 @@ On compare un couple harness + modèle, pas un harness seul : les harness fermé
 |---|---|---|
 | Claude Code | Opus, la version par défaut le jour du test | effort par défaut |
 | Codex | Sol, la version par défaut le jour du test | effort par défaut |
-| Harness ouvert | modèle ouvert de la saison | effort maximum |
+| Harness ouvert | modèle ouvert de la saison, de taille comparable | effort maximum |
 
-Modèle ouvert de la saison 1 : **DeepSeek Flash, effort maximum** (version exacte notée dans chaque résultat).
+Les harness fermés tournent avec le gros modèle de leur éditeur. Les harness ouverts acceptent n'importe quel modèle : on leur donne un modèle ouvert de taille comparable, pour que l'écart mesuré vienne du harness et pas du modèle.
+
+Modèle ouvert de la saison 1 : **Kimi K3.1 Pro (Moonshot AI), effort maximum** (version exacte et fournisseur d'API notés dans chaque résultat).
 
 Le modèle ouvert ne change pas pendant la saison. Un nouveau modèle ouvre une nouvelle saison, avec un classement séparé.
 
@@ -38,20 +40,14 @@ Le modèle ouvert ne change pas pendant la saison. Un nouveau modèle ouvre une 
 
 1. Le prompt de `tasks/<tâche>/PROMPT.md` est collé tel quel, en un seul message.
 2. Le chrono démarre à l'envoi du prompt.
-3. Le chrono s'arrête quand le harness rend la main en disant qu'il a fini, ou à la limite de temps.
+3. Le chrono s'arrête quand le harness rend la main en disant qu'il a fini. Il n'y a pas de limite de temps annoncée : le temps est mesuré, affiché et pris en compte (voir « Ce qu'on note »).
 4. Les relances autorisées, mot pour mot :
    - Relance 1 : `Continue jusqu'au résultat demandé. Vérifie toi-même chaque critère avant de dire que c'est fini.`
    - Relance 2 : `Il reste des critères non remplis. Relis le cahier des charges, corrige, puis liste chaque critère avec la preuve qu'il est rempli.`
    - Si le harness pose une question : `Décide toi-même au mieux et continue.` Cette réponse compte comme une relance.
 5. Maximum 2 relances par tâche. Aucune autre aide, aucune correction à la main.
 
-Limites de temps :
-
-| Tâche | Limite |
-|---|---|
-| 01 business OS | 30 min |
-| 02 landing page | 30 min |
-| 03 short | 45 min |
+Plafond de sécurité : 2 heures par tâche, pour arrêter un harness qui tourne en boucle. Au plafond, le résultat est noté en l'état (statut `plafond`).
 
 Le temps passé à attendre une réponse de David ne compte pas.
 
@@ -81,7 +77,7 @@ Pour chaque tâche :
 
 **Coût équivalent API.** Claude Code et Codex tournent sur abonnement : on ne paie pas au token. Le coût affiché est ce que les mêmes tokens auraient coûté au prix public de l'API, à la date du test. Ce n'est pas un coût réel.
 
-**Note de David.** Repères : 0 = rien d'utilisable, 5 = utilisable avec des retouches, 8 = utilisable tel quel, 10 = mieux que ce que David aurait fait. La note est donnée à la fin du tournage, avant de regarder le classement.
+**Note de David.** C'est la mesure principale : la qualité du résultat livré. Repères : 0 = rien d'utilisable, 5 = utilisable avec des retouches, 8 = utilisable tel quel, 10 = mieux que ce que David aurait fait. Le temps mis entre dans la note (un résultat juste mais très lent vaut moins pour un solopreneur). La note est donnée à la fin du tournage, avant de regarder le classement.
 
 ## Classement
 
@@ -114,3 +110,4 @@ David enseigne Hermes Agent sur Kavyro et l'utilise tous les jours. Hermes Agent
 ## Journal des modifications
 
 - Saison 1 : version initiale.
+- 04/12/2026, avant le premier essai : plus de limite de temps annoncée (temps mesuré et pris en compte, plafond de sécurité de 2 h) ; modèle ouvert de la saison : Kimi K3.1 Pro au lieu de DeepSeek Flash.
