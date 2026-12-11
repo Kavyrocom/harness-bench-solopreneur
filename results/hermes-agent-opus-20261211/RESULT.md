@@ -24,38 +24,41 @@ et dans `historique/state.db` : une seule entrée de fournisseur pour les quatre
   "taches": {
     "01-business-os": {
       "temps_min": 8,
-      "tokens_entree": 410,
-      "tokens_sortie": 40147,
-      "tokens_cache": 1602967,
-      "source_tokens": "session (compteurs d'usage affichés par l'app)",
+      "tokens_entree": 412,
+      "tokens_sortie": 40699,
+      "tokens_cache": 1688146,
+      "source_tokens": "state.db de Hermes (table sessions : input, output, cache_read, cache_write de la session de la tâche)",
       "relances": 0,
       "conformite": 15,
       "note_david": 9,
-      "statut": "termine"
+      "statut": "termine",
+      "tokens_cache_ecriture": 131712
     },
     "02-landing-page": {
       "temps_min": 8,
-      "tokens_entree": 422,
-      "tokens_sortie": 40454,
-      "tokens_cache": 1980316,
-      "source_tokens": "session (compteurs d'usage affichés par l'app)",
+      "tokens_entree": 424,
+      "tokens_sortie": 40887,
+      "tokens_cache": 2053961,
+      "source_tokens": "state.db de Hermes (table sessions : input, output, cache_read, cache_write de la session de la tâche)",
       "relances": 0,
       "conformite": 15,
       "note_david": 8,
-      "statut": "termine"
+      "statut": "termine",
+      "tokens_cache_ecriture": 135071
     },
     "03-video-short": {
       "temps_min": 17,
-      "tokens_entree": 446,
-      "tokens_sortie": 34002,
-      "tokens_cache": 2873933,
-      "source_tokens": "non affiché par l'app ; lu dans ~/.hermes/state.db (session_model_usage)",
+      "tokens_entree": 448,
+      "tokens_sortie": 34378,
+      "tokens_cache": 2955914,
+      "source_tokens": "state.db de Hermes (table sessions : input, output, cache_read, cache_write de la session de la tâche)",
       "relances": 0,
       "conformite": 15,
       "note_david": 7.5,
       "statut": "termine",
       "short_sha256": "0afff3693e98cbafd61a0fc57a3844eee44a717e8967a5c7e561ec74e531c30b",
-      "short_youtube": ""
+      "short_youtube": "",
+      "tokens_cache_ecriture": 151344
     }
   }
 }
@@ -101,11 +104,7 @@ bandes masquées. Aucune API payante : le journal `state.db` ne montre qu'un fou
 (`claude-subscription-directsdk-experimental`) et aucun appel à un service tiers ; la transcription et
 le recadrage sont locaux.
 
-**Coût équivalent API.** `n/d` : `pricing.json` ne contient aucune entrée (`"prix": {}`), Opus 5.5
-(`claude-opus-5-5[1m]`) n'y figure pas. Les tokens sont notés ci-dessus pour le calcul dès que le prix
-public sera saisi : 1 278 entrée, 114 603 sortie, 6 457 216 cache, soit 6 573 097 tokens au total.
-(`state.db`, qui agrège aussi les appels de titre, d'approbation et de revue, donne des totaux un peu
-plus élevés ; le bloc reprend les compteurs de la notation.)
+**Coût équivalent API.** 7,01 $ pour les 3 tâches (01 : 2,21 $ ; 02 : 2,31 $ ; 03 : 2,49 $), aux prix publics d'Opus 5.5 relevés le 11/12/2026 (4 $ entrée, 20 $ sortie, 0,20 $ lecture de cache, 8 $ écriture de cache 1 h, par million de tokens). Identique à l'estimation que Hermes enregistre lui-même (`estimated_cost_usd`). Coût réel pour David : 0 € de plus, le test tourne sur son abonnement Claude. Tokens tirés de `state.db` : ils séparent lectures et écritures de cache, que l'écran de Hermes additionne.
 
 ## Autonomie
 

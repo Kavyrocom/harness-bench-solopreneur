@@ -1,4 +1,13 @@
 {
-  "_lisez_moi": "Prix publics API en dollars US par million de tokens. Saisis le jour du test avec leur source et leur date, jamais de mémoire. Clé = modele_version du résultat.",
-  "prix": {}
+  "_lisez_moi": "Prix publics API en dollars US par million de tokens. Saisis le jour du test avec leur source et leur date, jamais de mémoire. Clé = modele_version du résultat. cache = lecture de cache ; cache_ecriture = écriture de cache, quand le harness la distingue.",
+  "prix": {
+    "claude-opus-5-5[1m]": {
+      "entree": 4,
+      "sortie": 20,
+      "cache": 0.2,
+      "cache_ecriture": 8,
+      "source": "https://platform.claude.com/docs/en/about-claude/pricing (écriture de cache 1 h : 8 $, 5 min : 5 $)",
+      "releve": "2026-12-11"
+    }
+  }
 }

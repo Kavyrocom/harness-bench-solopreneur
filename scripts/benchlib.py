@@ -55,8 +55,8 @@ def validate(data):
             errs.append(f"{t} : temps au-delà du plafond de sécurité ({PLAFOND_MIN} min)")
         if tk["statut"] == "annule" and (tk["note_david"] or tk["conformite"]):
             errs.append(f"{t} : une tâche annulée vaut 0")
-        for k in ["tokens_entree", "tokens_sortie", "tokens_cache"]:
-            if tk[k] is not None and (not isinstance(tk[k], int) or tk[k] < 0):
+        for k in ["tokens_entree", "tokens_sortie", "tokens_cache", "tokens_cache_ecriture"]:
+            if k in tk and tk[k] is not None and (not isinstance(tk[k], int) or tk[k] < 0):
                 errs.append(f"{t} : {k} doit être un entier positif ou null (non affiché)")
         if not str(tk["source_tokens"]).strip():
             errs.append(f"{t} : source_tokens obligatoire (commande, écran, ou 'non affiché')")
@@ -87,9 +87,13 @@ def cost(data, prices):
             return None  # au moins une tâche sans tokens : pas de coût partiel
         total += tk["tokens_entree"] / 1e6 * p["entree"] + tk["tokens_sortie"] / 1e6 * p["sortie"]
         total += (tk["tokens_cache"] or 0) / 1e6 * p.get("cache", 0)
+        # écritures de cache facturées à part quand le harness les distingue (Anthropic : 40x une lecture)
+        total += (tk.get("tokens_cache_ecriture") or 0) / 1e6 * p.get("cache_ecriture", 0)
     return total
 
 
 def tokens_total(data):
     vals = [data["taches"][t][k] for t in TASKS for k in ("tokens_entree", "tokens_sortie", "tokens_cache")]
-    return None if any(v is None for v in vals) else sum(vals)
+    if any(v is None for v in vals):
+        return None
+    return sum(vals) + sum(data["taches"][t].get("tokens_cache_ecriture") or 0 for t in TASKS)

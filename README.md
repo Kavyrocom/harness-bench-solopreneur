@@ -27,7 +27,7 @@ Saison 2 (à confirmer) : harness de code (Claude Code, Codex, OpenCode).
 <!-- LEADERBOARD:BEGIN -->
 | Rang | Harness | Modèle | Note /10 | 01 | 02 | 03 | Conformité /15 | Temps (min) | Tokens | Coût équiv. API | Relances | Date |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | [Hermes Agent 1.0.2](results/hermes-agent-opus-20261211/RESULT.md) | Opus 5.5 | **8,2** | 9,0 | 8,0 | 7,5 | 15,0 | 33,0 | 6 573 097 | n/d | 0 | 2026-12-11 |
+| 1 | [Hermes Agent 1.0.2](results/hermes-agent-opus-20261211/RESULT.md) | Opus 5.5 | **8,2** | 9,0 | 8,0 | 7,5 | 15,0 | 33,0 | 7 233 396 | 7,01 $ | 0 | 2026-12-11 |
 <!-- LEADERBOARD:END -->
 
 Note /10 = moyenne des notes de David sur les 3 tâches. Conformité = points de la grille cochés (sur 15). Le coût équivalent API est ce que les tokens auraient coûté au prix public : ce n'est pas le coût réel d'un abonnement.
