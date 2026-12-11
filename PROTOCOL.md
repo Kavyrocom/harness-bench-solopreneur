@@ -92,7 +92,7 @@ Les valeurs attendues (tâche 01), les passages repérés (tâche 03) et les scr
 
 Engagement : l'empreinte du corrigé est publiée ci-dessous avant le premier épisode. Le dépôt est rendu public en fin de saison, et chacun peut vérifier que l'empreinte n'a pas changé.
 
-Empreinte du corrigé (commit git) : `à publier avant l'épisode 1`
+Empreinte du corrigé (commit git du dépôt privé `Kavyrocom/harness-bench-solopreneur-grading`, branche `main`) : `b72b992acae700eac928e442b408e841e7d2fc75` (26/11/2026). Les valeurs attendues de la tâche 01 se recalculent à partir des CSV publics avec `tools/expected_task01.py` de ce dépôt.
 
 ## Publication des shorts
 
@@ -114,3 +114,4 @@ David enseigne Hermes Agent sur Kavyro et l'utilise tous les jours. Hermes Agent
 - Saison 1 : version initiale.
 - 04/12/2026, avant le premier essai : plus de limite de temps annoncée (temps mesuré et pris en compte, plafond de sécurité de 2 h) ; modèle ouvert de la saison : Kimi K3.1 Pro au lieu de DeepSeek Flash.
 - 04/12/2026, avant le premier essai : saison 1 recentrée sur les harness agentiques généralistes (Hermes Agent, Claude Duet, ChatGPT Dots) ; les harness de code (Claude Code, Codex, OpenCode) passent en saison 2, à confirmer.
+- 11/12/2026, avant l'épisode 1 : empreinte du corrigé publiée.
