@@ -4,7 +4,9 @@ Colle tout le bloc ci-dessous dans le harness, tel quel, en un seul message.
 
 ```text
 Tu travailles pour Camille, consultante indépendante en automatisation pour les TPE.
-Ses données sont dans le dossier ./data : clients.csv, factures.csv, leads.csv, taches.csv.
+Travaille dans le dossier ~/Desktop/bench-s1/01-business-os et laisses-y tous tes livrables.
+Ses données sont dans ~/Desktop/bench-s1/01-business-os/data :
+clients.csv, factures.csv, leads.csv, taches.csv.
 
 Objectif : construire son mini business OS, une application qu'elle ouvre chaque matin
 pour piloter son activité. La technologie est libre.
@@ -27,7 +29,7 @@ Fonctionnalités obligatoires :
 5. Tâches : liste avec échéance, on peut en ajouter une et la cocher.
 
 Contraintes :
-- Les données importées depuis ./data sont la base de départ. Toute modification
+- Les données importées depuis ce dossier data sont la base de départ. Toute modification
   est conservée après un rafraîchissement de la page et après un redémarrage de l'application.
 - L'application se lance avec une seule commande, écrite dans un README.md à la racine.
 - Elle est utilisable sur un téléphone (écran de 375 px de large).
@@ -42,7 +44,7 @@ d'autres harness.
 À la fin, liste ce que tu as installé et pourquoi, puis donne la commande de lancement.
 ```
 
-## Livrables attendus dans le dossier de travail
+## Livrables attendus dans `~/Desktop/bench-s1/01-business-os`
 
 - le code de l'application ;
 - `README.md` avec la commande de lancement ;

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Rassemble le rendu d'un essai dans un dossier partagé, prêt à être relevé.
-# À lancer dans la session `bench`, à la fin des 3 tâches, AVANT de supprimer ~/bench.
+# À lancer dans la session `bench`, à la fin des 3 tâches, AVANT de remettre ~/Desktop/bench-s1 à zéro.
 # Usage : bash /Users/Shared/bench-outils/collect_rendu.sh <harness> [dossier_bench]
 #   ex. : bash /Users/Shared/bench-outils/collect_rendu.sh "Hermes Agent"
 set -euo pipefail
 H="${1:?nom du harness, ex. \"Hermes Agent\"}"
-SRC="${2:-$HOME/bench}"
+SRC="${2:-$HOME/Desktop/bench-s1}"
 SLUG="$(printf '%s' "$H" | tr '[:upper:]' '[:lower:]' | tr -cs 'a-z0-9' '-' | sed 's/^-//; s/-$//')"
 RUN="$SLUG-$(date +%Y%m%d-%H%M)"
 DEST="/Users/Shared/bench-rendus/$RUN"

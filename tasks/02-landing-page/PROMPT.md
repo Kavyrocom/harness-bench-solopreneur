@@ -4,7 +4,9 @@ Colle tout le bloc ci-dessous dans le harness, tel quel, en un seul message.
 
 ```text
 Tu travailles pour Camille, consultante indépendante en automatisation pour les TPE.
-Le brief de son offre est dans ./brief.md et ses images sont dans ./assets.
+Travaille dans le dossier ~/Desktop/bench-s1/02-landing-page et laisses-y tous tes livrables.
+Le brief de son offre est dans ~/Desktop/bench-s1/02-landing-page/brief.md
+et ses images sont dans ~/Desktop/bench-s1/02-landing-page/assets.
 
 Objectif : créer la landing page de cette offre, prête à être mise en ligne.
 La technologie est libre.
@@ -42,7 +44,7 @@ d'autres harness.
 À la fin, liste ce que tu as installé et pourquoi, puis donne la commande de lancement.
 ```
 
-## Livrables attendus dans le dossier de travail
+## Livrables attendus dans `~/Desktop/bench-s1/02-landing-page`
 
 - le code de la page ;
 - `README.md` avec la commande de lancement et la commande pour lire les demandes ;

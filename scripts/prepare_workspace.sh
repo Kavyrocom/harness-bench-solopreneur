@@ -11,7 +11,7 @@ case "$T" in
   03) SRC="$ROOT/tasks/03-video-short"; NAME="03-video-short" ;;
   *) echo "tâche inconnue : $T" >&2; exit 2 ;;
 esac
-DEST="${2:-$HOME/bench/$NAME}"
+DEST="${2:-$HOME/Desktop/bench-s1/$NAME}"
 if [ -e "$DEST" ] && [ -n "$(ls -A "$DEST" 2>/dev/null)" ]; then
   echo "le dossier $DEST n'est pas vide : utilise une machine neuve" >&2; exit 3
 fi

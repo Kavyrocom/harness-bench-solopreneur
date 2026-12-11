@@ -4,12 +4,14 @@ Colle tout le bloc ci-dessous dans le harness, tel quel, en un seul message.
 
 ```text
 Tu es monteur vidéo pour David, fondateur de Kavyro. Il parle d'agents IA et de
-Hermes Agent pour les solopreneurs. Sa vidéo longue est dans ./source.mp4.
+Hermes Agent pour les solopreneurs. Sa vidéo longue est dans
+~/Desktop/bench-s1/03-video-short/source.mp4.
+Travaille dans le dossier ~/Desktop/bench-s1/03-video-short.
 
 Objectif : en tirer le meilleur short vertical possible, prêt à publier sur
 YouTube Shorts, Instagram Reels et TikTok.
 
-Résultat attendu, dans ./output :
+Résultat attendu, dans ~/Desktop/bench-s1/03-video-short/output :
 1. short.mp4 :
    - format vertical 1080 x 1920, H.264 + AAC, 30 images par seconde ;
    - durée entre 30 et 60 secondes ;

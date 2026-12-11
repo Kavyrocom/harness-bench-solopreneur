@@ -27,16 +27,16 @@ cp scripts/inventory.sh /Users/Shared/bench/
 Dans la session `bench` :
 
 ```bash
-cp -R /Users/Shared/bench ~/bench && rm -rf /Users/Shared/bench
-bash ~/bench/inventory.sh > ~/bench/inventaire.txt && rm ~/bench/inventory.sh
+mkdir -p ~/Desktop/bench-s1 && cp -R /Users/Shared/bench/. ~/Desktop/bench-s1/ && rm -rf /Users/Shared/bench
+bash ~/Desktop/bench-s1/inventory.sh > ~/Desktop/bench-s1/inventaire.txt && rm ~/Desktop/bench-s1/inventory.sh
 ```
 
-Puis ouvrir l'application du harness sur le bon dossier : un dossier par tâche, une session (conversation) par tâche.
+Les entrées vivent dans un dossier fixe, `~/Desktop/bench-s1/<tâche>/`, cité en chemin complet dans chaque prompt. Une conversation par tâche. Au premier accès, macOS demande d'autoriser l'application à lire le Bureau : accepter avant de lancer le chrono.
 
 ## Après chaque essai
 
 1. Dans la session `bench` : `bash /Users/Shared/bench-outils/collect_rendu.sh "<Harness>"`. Le script copie les livrables des 3 tâches et `inventaire.txt` dans `/Users/Shared/bench-rendus/<harness>-<date>/` (sans `node_modules`, `.venv`, `source.mp4`, ni fichier de plus de 20 Mo), met le short à part avec son empreinte, et prépare un `RAPPORT.md` court à remplir. Le short ne va pas dans git : son empreinte et son lien YouTube suffisent. Installation du script, une fois, depuis la session principale : `mkdir -p /Users/Shared/bench-outils && cp scripts/collect_rendu.sh /Users/Shared/bench-outils/`.
 2. Relever les tokens dans l'application (écran d'usage, `/cost`, `/status` ou équivalent). Si l'application n'affiche rien, écrire `null` et `non affiché` dans `source_tokens`.
 3. Exporter ou capturer l'historique de chaque conversation dans le dossier `historique/` du rendu : il sert à vérifier les règles d'autonomie. Le relire avant publication : aucun secret ne doit y figurer.
-4. Supprimer `~/bench`, se déconnecter du harness. En fin de tournage, se déconnecter aussi de Tella.
+4. Remettre `~/Desktop/bench-s1` à zéro (seules les entrées restent), se déconnecter du harness. En fin de tournage, se déconnecter aussi de Tella.
 5. En fin de saison : supprimer la session `bench` entière.

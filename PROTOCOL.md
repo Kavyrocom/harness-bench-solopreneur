@@ -115,3 +115,4 @@ David enseigne Hermes Agent sur Kavyro et l'utilise tous les jours. Hermes Agent
 - 04/12/2026, avant le premier essai : plus de limite de temps annoncée (temps mesuré et pris en compte, plafond de sécurité de 2 h) ; modèle ouvert de la saison : Kimi K3.1 Pro au lieu de DeepSeek Flash.
 - 04/12/2026, avant le premier essai : saison 1 recentrée sur les harness agentiques généralistes (Hermes Agent, Claude Duet, ChatGPT Dots) ; les harness de code (Claude Code, Codex, OpenCode) passent en saison 2, à confirmer.
 - 11/12/2026, avant l'épisode 1 : empreinte du corrigé publiée.
+- 11/12/2026, avant le premier essai : les entrées sont dans un dossier fixe `~/Desktop/bench-s1/<tâche>/`, cité en chemin complet dans les prompts (au lieu de `./data`, `./brief.md`, `./source.mp4`, qui dépendaient du dossier ouvert dans l'application). Contenu des tâches inchangé.

@@ -15,4 +15,4 @@ for t in brew git python3 pip3 node npm npx bun deno ffmpeg ffprobe whisper whis
   fi
 done
 echo "contenu du dossier de travail :"
-ls -la ~/bench 2>/dev/null || echo "(pas de ~/bench)"
+ls -la ~/Desktop/bench-s1 2>/dev/null || echo "(pas de ~/Desktop/bench-s1)"
