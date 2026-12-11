@@ -20,9 +20,10 @@ On compare un couple harness + modèle, pas un harness seul : les harness fermé
 |---|---|---|
 | Harness fermé, éditeur Anthropic | gamme Opus, version par défaut le jour du test | effort par défaut |
 | Harness fermé, éditeur OpenAI | gamme Sol, version par défaut le jour du test | effort par défaut |
-| Harness ouvert | modèle ouvert de la saison, de taille comparable | effort maximum |
+| Harness ouvert qui peut se brancher sur un abonnement Claude ou ChatGPT par une voie officielle | le modèle de cet abonnement (Opus en priorité, sinon Sol) | mêmes version et effort que le harness fermé de l'éditeur |
+| Harness ouvert sans abonnement possible | modèle ouvert de la saison | effort maximum |
 
-Les harness fermés tournent avec le gros modèle de leur éditeur. Les harness ouverts acceptent n'importe quel modèle : on leur donne un modèle ouvert de taille comparable, pour que l'écart mesuré vienne du harness et pas du modèle.
+Les harness fermés tournent avec le gros modèle de leur éditeur. Un solopreneur branche son harness sur l'abonnement qu'il paie déjà : quand un harness ouvert peut utiliser un abonnement Claude ou ChatGPT par une voie officielle (plugin ou connexion publiés par l'éditeur du harness), il tourne avec ce modèle, réglé comme le harness fermé du même éditeur. C'est un avantage réel du harness : il compte. Les autres harness ouverts reçoivent le modèle ouvert de la saison. Chaque résultat note la voie utilisée (plugin et version).
 
 Modèle ouvert de la saison 1 : **Kimi K3.1 Pro (Moonshot AI), effort maximum** (version exacte et fournisseur d'API notés dans chaque résultat).
 
@@ -112,6 +113,7 @@ David enseigne Hermes Agent sur Kavyro et l'utilise tous les jours. Hermes Agent
 ## Journal des modifications
 
 - Saison 1 : version initiale.
+- 11/12/2026, avant le premier essai : un harness ouvert qui peut utiliser un abonnement Claude ou ChatGPT par une voie officielle tourne avec ce modèle, réglé comme le harness fermé de l'éditeur (Hermes Agent : Opus via le plugin officiel claude-subscription-directsdk). Kimi K3.1 Pro reste le modèle des harness ouverts qui ne le peuvent pas.
 - 04/12/2026, avant le premier essai : plus de limite de temps annoncée (temps mesuré et pris en compte, plafond de sécurité de 2 h) ; modèle ouvert de la saison : Kimi K3.1 Pro au lieu de DeepSeek Flash.
 - 04/12/2026, avant le premier essai : saison 1 recentrée sur les harness agentiques généralistes (Hermes Agent, Claude Duet, ChatGPT Dots) ; les harness de code (Claude Code, Codex, OpenCode) passent en saison 2, à confirmer.
 - 11/12/2026, avant l'épisode 1 : empreinte du corrigé publiée.

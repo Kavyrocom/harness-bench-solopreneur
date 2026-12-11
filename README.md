@@ -20,7 +20,7 @@ Le harness choisit sa méthode : il peut chercher et installer n'importe quel ou
 
 Saison 1 : harness agentiques généralistes, ceux qu'un entrepreneur utilise au quotidien.
 
-Modèles : chaque harness fermé tourne avec le modèle de son éditeur, la gamme Opus chez Anthropic et la gamme Sol chez OpenAI, à la version par défaut le jour du test ; Kimi K3.1 Pro (effort maximum) pour les harness ouverts.
+Modèles : chaque harness fermé tourne avec le modèle de son éditeur, la gamme Opus chez Anthropic et la gamme Sol chez OpenAI, à la version par défaut le jour du test  ; un harness ouvert qui peut se brancher officiellement sur un abonnement Claude ou ChatGPT prend ce modèle, réglé pareil ; les autres harness ouverts tournent sur Kimi K3.1 Pro (effort maximum).
 
 Saison 2 (à confirmer) : harness de code (Claude Code, Codex, OpenCode).
 
