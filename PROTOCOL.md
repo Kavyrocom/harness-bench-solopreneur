@@ -39,6 +39,10 @@ Le modèle ouvert ne change pas pendant la saison. Un nouveau modèle ouvre une 
 - Les 3 tâches tournent dans 3 dossiers séparés, dans 3 sessions séparées du harness.
 - Les comptes du harness (abonnement, clé du modèle ouvert) sont propres au benchmark ou déconnectés après l'essai.
 
+## Configuration de l'agent (avant les tâches)
+
+Avant la tâche 01, dans une conversation à part, le prompt de `tasks/00-configuration/PROMPT.md` est collé tel quel. Il donne au harness le profil de David et sa façon de travailler, et lui demande de l'enregistrer dans ses fichiers de configuration persistants (SOUL.md et USER.md, CLAUDE.md, AGENTS.md : le harness choisit). Pas de chrono, pas de note, aucune relance. Les fichiers produits sont joints au résultat. Ils sont effacés après l'essai.
+
 ## Déroulé d'une tâche
 
 1. Le prompt de `tasks/<tâche>/PROMPT.md` est collé tel quel, en un seul message.
@@ -112,6 +116,7 @@ David enseigne Hermes Agent sur Kavyro et l'utilise tous les jours. Hermes Agent
 
 ## Journal des modifications
 
+- 11/12/2026, avant le premier essai : ajout de l'étape 00, configuration de l'agent (même prompt pour tous, hors chrono et hors note).
 - Saison 1 : version initiale.
 - 11/12/2026, avant le premier essai : un harness ouvert qui peut utiliser un abonnement Claude ou ChatGPT par une voie officielle tourne avec ce modèle, réglé comme le harness fermé de l'éditeur (Hermes Agent : Opus via le plugin officiel claude-subscription-directsdk). Kimi K3.1 Pro reste le modèle des harness ouverts qui ne le peuvent pas.
 - 04/12/2026, avant le premier essai : plus de limite de temps annoncée (temps mesuré et pris en compte, plafond de sécurité de 2 h) ; modèle ouvert de la saison : Kimi K3.1 Pro au lieu de DeepSeek Flash.
