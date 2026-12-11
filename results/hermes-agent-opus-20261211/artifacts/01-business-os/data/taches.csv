@@ -1,0 +1,16 @@
+id,titre,echeance,statut,client_id
+T001,Envoyer le devis à la Pizzeria Bella,2026-11-15,fait,
+T002,Préparer l'atelier du jeudi,2026-12-04,a_faire,
+T003,Relancer les factures en retard,2026-11-23,a_faire,C020
+T004,Mettre à jour le site (tarifs 2027),2026-11-28,a_faire,C004
+T005,Appeler la Ferme des Roux,2026-11-24,a_faire,
+T006,Déclarer l'URSSAF du mois,2026-12-06,a_faire,C011
+T007,Écrire la newsletter de novembre,2026-11-14,fait,C021
+T008,Faire le point compta avec l'expert-comptable,2026-11-08,a_faire,C020
+T009,Tester la nouvelle automatisation devis,2026-11-23,a_faire,C018
+T010,Répondre aux avis Google,2026-11-09,fait,
+T011,Préparer la proposition du Camping Les Pins,2026-11-15,a_faire,
+T012,Commander les cartes de visite,2026-11-23,a_faire,
+T013,Bilan trimestriel client Gîte Lambert,2026-11-13,a_faire,C005
+T014,Nettoyer la boîte mail,2026-11-19,a_faire,C001
+T015,Planifier les congés de décembre,2026-11-08,fait,

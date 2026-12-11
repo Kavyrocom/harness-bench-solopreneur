@@ -1,0 +1,13 @@
+{
+  "name": "business-os-camille",
+  "version": "1.0.0",
+  "description": "Mini business OS local de Camille : tableau de bord, pipeline, clients, factures, tâches.",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server.js",
+    "reset": "node server.js --reset",
+    "test": "node --test tests/app.test.js"
+  }
+}

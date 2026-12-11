@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f3a5f">
+  <title>Business OS — Camille</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231f3a5f'/><text x='50' y='68' font-size='56' text-anchor='middle' fill='white' font-family='sans-serif'>C</text></svg>">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">C</span><div><strong>Business OS</strong><small id="refdate"></small></div></div>
+    <nav class="tabs" id="tabs">
+      <a href="#/" data-tab="dashboard"><span class="ico">◧</span><span><span class="only-mobile">Accueil</span><span class="only-desktop">Tableau de bord</span></span></a>
+      <a href="#/pipeline" data-tab="pipeline"><span class="ico">▥</span><span>Pipeline</span></a>
+      <a href="#/clients" data-tab="clients"><span class="ico">☺</span><span>Clients</span></a>
+      <a href="#/factures" data-tab="factures"><span class="ico">€</span><span>Factures</span></a>
+      <a href="#/taches" data-tab="taches"><span class="ico">✓</span><span>Tâches</span></a>
+    </nav>
+  </header>
+  <main id="app" aria-live="polite"><p class="muted pad">Chargement…</p></main>
+  <div id="toast" role="status"></div>
+
+  <dialog id="payDialog">
+    <form method="dialog" id="payForm">
+      <h3>Marquer comme payée</h3>
+      <p id="payInfo" class="muted"></p>
+      <label>Date de paiement <input type="date" name="date_paiement" required></label>
+      <p id="payWarn" class="warn" hidden></p>
+      <div class="actions">
+        <button type="button" class="btn ghost" id="payCancel">Annuler</button>
+        <button type="submit" class="btn primary">Confirmer le paiement</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
