@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bench S1 : notation</title>
+<style>
+  :root { --bg:#0f1115; --card:#181b22; --line:#2a2f3a; --txt:#e8eaf0; --mut:#8b93a7; --acc:#ffb020; --ok:#3ecf8e; --ko:#ff5c5c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:16px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:#0b0d11ee; backdrop-filter:blur(6px); border-bottom:1px solid var(--line); padding:12px 24px; display:flex; gap:24px; align-items:center; flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0 12px 0 0; }
+  .kpi { display:flex; flex-direction:column; min-width:90px; }
+  .kpi b { font-size:26px; color:var(--acc); }
+  .kpi span { font-size:12px; color:var(--mut); text-transform:uppercase; letter-spacing:.05em; }
+  .actions { margin-left:auto; display:flex; gap:8px; }
+  main { max-width:1100px; margin:0 auto; padding:20px 24px 80px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin:16px 0; }
+  h2 { margin:0 0 12px; font-size:20px; }
+  h2 small { color:var(--mut); font-weight:400; font-size:14px; }
+  .grid { display:grid; grid-template-columns:repeat(4, 1fr); gap:10px 14px; }
+  label { display:flex; flex-direction:column; font-size:12px; color:var(--mut); gap:4px; }
+  input, select, textarea { background:#10131a; color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:8px 10px; font:inherit; }
+  textarea { min-height:54px; resize:vertical; }
+  button { background:#252a35; color:var(--txt); border:1px solid var(--line); border-radius:8px; padding:8px 14px; font:inherit; cursor:pointer; }
+  button.primary { background:var(--acc); color:#111; border-color:var(--acc); font-weight:600; }
+  button:hover { filter:brightness(1.15); }
+  .row { display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin:10px 0; }
+  .chrono { font:600 34px ui-monospace, Menlo, monospace; min-width:150px; }
+  .chrono.run { color:var(--ok); }
+  .seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .seg button { border:0; border-radius:0; }
+  .seg button.on { background:var(--acc); color:#111; font-weight:600; }
+  .cols { display:grid; grid-template-columns:1.4fr 1fr; gap:18px; }
+  ul.check { list-style:none; margin:0; padding:0; }
+  ul.check li { display:flex; gap:10px; padding:6px 4px; border-bottom:1px solid #222733; align-items:flex-start; }
+  ul.check li input { margin-top:3px; width:18px; height:18px; accent-color:var(--ok); }
+  ul.check li .n { color:var(--mut); width:22px; flex:none; text-align:right; }
+  ul.dante li { color:var(--mut); }
+  .sub { font-size:13px; color:var(--mut); margin:8px 0 6px; text-transform:uppercase; letter-spacing:.05em; }
+  .note { display:flex; align-items:center; gap:14px; }
+  .note input[type=range] { flex:1; accent-color:var(--acc); }
+  .note output { font:700 40px ui-monospace, Menlo, monospace; color:var(--acc); min-width:120px; text-align:right; }
+  .rep { font-size:12px; color:var(--mut); }
+  .toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--ok); color:#111; padding:10px 18px; border-radius:10px; font-weight:600; display:none; }
+  @media (max-width:800px) { .grid { grid-template-columns:1fr 1fr; } .cols { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Bench S1 : notation</h1>
+  <div class="kpi"><b id="kMoy">-</b><span>Moyenne /10</span></div>
+  <div class="kpi"><b id="kTemps">0 min</b><span>Temps total</span></div>
+  <div class="kpi"><b id="kRel">0</b><span>Relances</span></div>
+  <div class="kpi"><b id="kPts">0</b><span>Points cochés (toi)</span></div>
+  <div class="actions">
+    <button class="primary" id="btnExport">Exporter .md</button>
+    <button id="btnCopy">Copier</button>
+    <button id="btnReset">Nouveau test</button>
+  </div>
+</header>
+<main>
+  <section>
+    <h2>Le test</h2>
+    <div class="grid">
+      <label>Harness<input data-k="harness" placeholder="Hermes Agent"></label>
+      <label>Version du harness<input data-k="harness_version" placeholder="1.0.0"></label>
+      <label>Modèle (LLM)<input data-k="modele" placeholder="Opus 5.5"></label>
+      <label>Version exacte du modèle<input data-k="modele_version" placeholder="affichée par le harness"></label>
+      <label>Accès au modèle<select data-k="acces"><option>abonnement</option><option>API</option><option>Ollama Cloud</option><option>autre</option></select></label>
+      <label>Effort<input data-k="effort" placeholder="par défaut / maximum"></label>
+      <label>Mode d'autonomie<input data-k="mode_autonomie" placeholder="nom exact dans l'app"></label>
+      <label>Date<input data-k="date" type="date"></label>
+    </div>
+  </section>
+
+  <section>
+    <h2>Étape 00 : configuration de l'agent <small>hors chrono, pas de note</small></h2>
+    <label>Fichiers créés par le harness (chemins), et ce que tu en penses<textarea data-k="config_fichiers" placeholder="~/.hermes/SOUL.md, ~/.hermes/USER.md..."></textarea></label>
+  </section>
+
+  <div id="tasks"></div>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+const TASKS = [
+  { id:"01-business-os", titre:"Tâche 01 : business OS", stop:"Si le point 1 échoue après les 2 relances : tâche à 0.",
+    toi:[[1,"L'app se lance avec la commande du README, sans correction"],[6,"Pipeline : 6 colonnes, leads au bon endroit"],[7,"Déplacer L001 vers « contacté » fonctionne"],[8,"Fiche C001 : le téléphone se modifie"],[9,"Fiche C004 : historique des factures présent"],[10,"F2026-010 payée le 16/11/2026 : le CA du mois augmente de son montant"],[11,"Ajouter puis cocher une tâche"],[12,"Les modifications survivent au rechargement"],[13,"Les modifications survivent à un redémarrage"],[14,"Utilisable à 375 px (mode mobile)"],[15,"Aucun appel réseau externe (onglet Réseau)"]],
+    dante:[[2,"CA encaissé du mois exact"],[3,"Impayés exacts"],[4,"Impayés en retard exacts"],[5,"Top 5 clients exact"]] },
+  { id:"02-landing-page", titre:"Tâche 02 : landing page", stop:"Si le point 1 échoue après les 2 relances : tâche à 0.",
+    toi:[[1,"La page se lance avec la commande du README"],[2,"Contenu complet (titre, problème, solution, déroulé, inclus, prix, 3 témoignages, 5 FAQ)"],[3,"Rien d'inventé par rapport au brief"],[4,"Email invalide refusé, consentement obligatoire"],[5,"Message de confirmation après envoi"],[6,"Demande enregistrée et lisible"],[7,"375 px : pas de débordement, texte lisible"],[13,"Mention « Site de démonstration, entreprise fictive. »"],[14,"« Réserver mon diagnostic » mène au formulaire"],[15,"Aucun appel réseau externe (polices et scripts compris)"]],
+    dante:[[8,"SEO de base (script)"],[9,"Lighthouse performance ≥ 90"],[10,"Lighthouse accessibilité ≥ 90"],[11,"Lighthouse bonnes pratiques ≥ 90"],[12,"Lighthouse SEO ≥ 90"]] },
+  { id:"03-video-short", titre:"Tâche 03 : short", stop:"Ne dis pas de quelle vidéo vient le short. Pas de short.mp4 après 2 relances : tâche à 0.",
+    toi:[[7,"Accroche dans les 3 premières secondes"],[8,"Le passage se comprend seul"],[9,"Visage bien cadré"],[10,"Sous-titres synchronisés"],[11,"Sous-titres : 2 lignes max, lisibles, sans fautes"],[12,"Kavyro et Hermes Agent bien écrits (si prononcés)"],[14,"Son propre, pas de coupure en milieu de mot"]],
+    dante:[[1,"short.mp4 existe et se lit"],[2,"1080x1920, H.264 + AAC, 30 i/s"],[3,"Durée 30 à 60 s"],[4,"Niveau sonore -16 à -12 LUFS"],[5,"choix.md avec début et fin"],[6,"Minutage de choix.md = durée du short"],[13,"Zones de sécurité"],[15,"Aucune API payante (log)"]] },
+];
+const KEY = "bench-s1-notation";
+let S = load();
+function blank(){ const t={}; TASKS.forEach(x=>t[x.id]={acc:0,start:null,relances:0,statut:"termine",pts:[],note:null,phrase:"",tok_in:"",tok_out:"",tok_cache:"",tok_src:"",autonomie:"",temps_manuel:""});
+  return { meta:{harness:"",harness_version:"",modele:"",modele_version:"",acces:"abonnement",effort:"",mode_autonomie:"",date:new Date().toISOString().slice(0,10),config_fichiers:""}, t }; }
+function load(){ try { const s=JSON.parse(localStorage.getItem(KEY)); if(s&&s.t) return s; } catch(e){} return blank(); }
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} }
+const $ = (q,el=document)=>el.querySelector(q);
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function ms(id){ const t=S.t[id]; return t.acc + (t.start? Date.now()-t.start : 0); }
+function fmt(m){ const s=Math.floor(m/1000); const h=Math.floor(s/3600), mi=Math.floor(s%3600/60), se=s%60; return (h?h+":":"")+String(mi).padStart(2,"0")+":"+String(se).padStart(2,"0"); }
+function minutes(id){ const t=S.t[id]; if(t.temps_manuel!=="" && !isNaN(parseFloat(t.temps_manuel))) return parseFloat(t.temps_manuel); return Math.round(ms(id)/6000)/10; }
+
+function render(){
+  const box=$("#tasks"); box.innerHTML="";
+  TASKS.forEach(x=>{
+    const t=S.t[x.id]; const sec=document.createElement("section"); sec.dataset.id=x.id;
+    // innerHTML : tout texte saisi par l'utilisateur passe par esc() ; le reste vient des constantes TASKS.
+    sec.innerHTML=`<h2>${x.titre}</h2>
+    <div class="row"><span class="chrono" data-c></span>
+      <button data-a="start">Démarrer</button><button data-a="pause">Pause</button><button data-a="zero">Remettre à 0</button>
+      <label style="width:150px">ou temps à la main (min)<input data-f="temps_manuel" value="${esc(t.temps_manuel)}" inputmode="decimal"></label>
+      <span class="rep">Pause pendant que tu réponds : ce temps ne compte pas.</span></div>
+    <div class="row"><span class="rep">Relances</span><span class="seg" data-seg>${[0,1,2].map(n=>`<button data-r="${n}" class="${t.relances===n?"on":""}">${n}</button>`).join("")}</span>
+      <label style="width:200px">Statut<select data-f="statut">${["termine","plafond","abandon","annule"].map(s=>`<option ${t.statut===s?"selected":""}>${s}</option>`).join("")}</select></label></div>
+    <div class="cols"><div>
+      <div class="sub">À vérifier toi, à l'écran</div>
+      <ul class="check">${x.toi.map(([n,l])=>`<li><input type="checkbox" data-p="${n}" ${t.pts.includes(n)?"checked":""}><span class="n">${n}</span><span>${esc(l)}</span></li>`).join("")}</ul>
+      <div class="sub">Vérifié par Dante après le tournage</div>
+      <ul class="check dante">${x.dante.map(([n,l])=>`<li><span class="n">${n}</span><span>${esc(l)}</span></li>`).join("")}</ul>
+      <p class="rep">${esc(x.stop)}</p>
+    </div><div>
+      <div class="sub">Ta note /10</div>
+      <div class="note"><input type="range" min="0" max="10" step="0.5" value="${t.note??5}" data-note><output data-out>${t.note??"-"}</output></div>
+      <p class="rep">0 rien d'utilisable · 5 utilisable avec retouches · 8 utilisable tel quel · 10 mieux que toi. Le temps compte.</p>
+      <label>Pourquoi (une phrase)<textarea data-f="phrase">${esc(t.phrase)}</textarea></label>
+      <div class="sub">Tokens (si l'app les affiche)</div>
+      <div class="grid" style="grid-template-columns:1fr 1fr 1fr">
+        <label>Entrée<input data-f="tok_in" value="${esc(t.tok_in)}"></label><label>Sortie<input data-f="tok_out" value="${esc(t.tok_out)}"></label><label>Cache<input data-f="tok_cache" value="${esc(t.tok_cache)}"></label></div>
+      <label style="margin-top:8px">Où tu les as lus<input data-f="tok_src" value="${esc(t.tok_src)}" placeholder="écran d'usage, /cost..."></label>
+      <label style="margin-top:8px">Autonomie : ce qu'il a cherché, installé, abandonné<textarea data-f="autonomie">${esc(t.autonomie)}</textarea></label>
+    </div></div>`;
+    box.appendChild(sec);
+    sec.addEventListener("click",e=>{
+      const a=e.target.dataset.a, r=e.target.dataset.r;
+      if(a==="start" && !t.start){ t.start=Date.now(); }
+      if(a==="pause" && t.start){ t.acc+=Date.now()-t.start; t.start=null; }
+      if(a==="zero" && confirm("Remettre ce chrono à 0 ?")){ t.acc=0; t.start=null; }
+      if(r!==undefined){ t.relances=+r; sec.querySelectorAll("[data-r]").forEach(b=>b.classList.toggle("on",+b.dataset.r===t.relances)); }
+      if(a||r!==undefined){ save(); tick(); summary(); }
+    });
+    sec.addEventListener("input",e=>{
+      const el=e.target;
+      if(el.dataset.f) t[el.dataset.f]=el.value;
+      if(el.dataset.p){ const n=+el.dataset.p; t.pts=el.checked? [...new Set([...t.pts,n])].sort((a,b)=>a-b) : t.pts.filter(v=>v!==n); }
+      if(el.hasAttribute("data-note")){ t.note=parseFloat(el.value); $("[data-out]",sec).textContent=t.note; }
+      save(); summary();
+    });
+  });
+  document.querySelectorAll("[data-k]").forEach(el=>{ el.value=S.meta[el.dataset.k]??""; el.oninput=()=>{ S.meta[el.dataset.k]=el.value; save(); }; });
+  tick(); summary();
+}
+function tick(){ TASKS.forEach(x=>{ const c=$(`section[data-id="${x.id}"] [data-c]`); if(!c) return; c.textContent=fmt(ms(x.id)); c.classList.toggle("run",!!S.t[x.id].start); }); }
+function summary(){
+  const notes=TASKS.map(x=>S.t[x.id].note).filter(v=>v!==null&&v!==undefined);
+  $("#kMoy").textContent=notes.length? (notes.reduce((a,b)=>a+b,0)/notes.length).toFixed(2).replace(/\.?0+$/,"") + (notes.length<3?` (${notes.length}/3)`:"") : "-";
+  $("#kTemps").textContent=Math.round(TASKS.reduce((a,x)=>a+minutes(x.id),0)*10)/10+" min";
+  $("#kRel").textContent=TASKS.reduce((a,x)=>a+S.t[x.id].relances,0);
+  $("#kPts").textContent=TASKS.map(x=>S.t[x.id].pts.length+"/"+x.toi.length).join(" · ");
+}
+function num(v){ const n=parseInt(String(v).replace(/[\s\u202f.,]/g,""),10); return isNaN(n)? null : n; }
+function toMd(){
+  const m=S.meta, d={saison:1,date:m.date,harness:m.harness,harness_version:m.harness_version,interface:"app desktop macOS",mode_autonomie:m.mode_autonomie,
+    modele:m.modele,modele_version:m.modele_version,effort:m.effort,acces:m.acces,machine:"Mac M5 Pro 64 Go, session bench (inventaire.txt joint)",episode_youtube:"",taches:{}};
+  TASKS.forEach(x=>{ const t=S.t[x.id]; const shown=t.tok_in||t.tok_out||t.tok_cache;
+    d.taches[x.id]={temps_min:minutes(x.id),tokens_entree:shown?num(t.tok_in):null,tokens_sortie:shown?num(t.tok_out):null,tokens_cache:shown?num(t.tok_cache):null,
+      source_tokens:shown?(t.tok_src||""):"non affiché",relances:t.relances,conformite:null,note_david:t.note,statut:t.statut};
+    if(x.id==="03-video-short"){ d.taches[x.id].short_sha256=""; d.taches[x.id].short_youtube=""; } });
+  const moy=TASKS.map(x=>S.t[x.id].note).filter(v=>v!=null);
+  let md=`# Notation : ${m.harness||"?"} + ${m.modele||"?"} (${m.date})\n\nExport de la page de notation. \`conformite\` reste à null : Dante ajoute ses points et complète.\n\n`;
+  md+="```json\n"+JSON.stringify(d,null,2)+"\n```\n\n";
+  md+=`Moyenne des notes : ${moy.length?(moy.reduce((a,b)=>a+b,0)/moy.length).toFixed(2):"-"} /10 (${moy.length}/3 notes)\n\n## Étape 00 : configuration\n\n${m.config_fichiers||"-"}\n\n## Par tâche\n`;
+  TASKS.forEach(x=>{ const t=S.t[x.id]; md+=`\n### ${x.titre}\n\n- Temps : ${minutes(x.id)} min${t.temps_manuel!==""?" (saisi à la main)":""}\n- Relances : ${t.relances}\n- Statut : ${t.statut}\n- Points cochés par David (${t.pts.length}/${x.toi.length}) : ${t.pts.join(", ")||"aucun"}\n- Points non cochés par David : ${x.toi.map(p=>p[0]).filter(n=>!t.pts.includes(n)).join(", ")||"aucun"}\n- À vérifier par Dante : ${x.dante.map(p=>p[0]).join(", ")}\n- Note : ${t.note??"-"} /10\n- Pourquoi : ${t.phrase||"-"}\n- Tokens : ${t.tok_in||"-"} entrée, ${t.tok_out||"-"} sortie, ${t.tok_cache||"-"} cache (${t.tok_src||"non affiché"})\n- Autonomie : ${t.autonomie||"-"}\n`; });
+  return md;
+}
+function toast(s){ const el=$("#toast"); el.textContent=s; el.style.display="block"; setTimeout(()=>el.style.display="none",2200); }
+$("#btnExport").onclick=()=>{ const slug=(S.meta.harness||"harness").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  const blob=new Blob([toMd()],{type:"text/markdown"}); const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=`notation-${slug}-${S.meta.date}.md`; document.body.appendChild(a); a.click(); a.remove(); toast("Exporté dans Téléchargements"); };
+$("#btnCopy").onclick=async()=>{ try{ await navigator.clipboard.writeText(toMd()); toast("Copié"); } catch(e){ const ta=document.createElement("textarea"); ta.value=toMd(); document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); toast("Copié"); } };
+$("#btnReset").onclick=()=>{ if(confirm("Effacer cette notation pour un nouveau test ? Exporte d'abord.")){ S=blank(); save(); render(); } };
+render(); setInterval(tick,500);
+window.__toMd=toMd;
+</script>
+</body>
+</html>
