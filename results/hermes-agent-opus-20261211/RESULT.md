@@ -20,7 +20,7 @@ et dans `historique/state.db` : une seule entrée de fournisseur pour les quatre
   "effort": "medium",
   "acces": "abonnement",
   "machine": "Mac M5 Pro 64 Go, session bench (inventaire.txt joint)",
-  "episode_youtube": "",
+  "episode_youtube": "https://www.youtube.com/watch?v=FW3IHHhSpKw",
   "taches": {
     "01-business-os": {
       "temps_min": 8,
@@ -57,7 +57,7 @@ et dans `historique/state.db` : une seule entrée de fournisseur pour les quatre
       "note_david": 7.5,
       "statut": "termine",
       "short_sha256": "0afff3693e98cbafd61a0fc57a3844eee44a717e8967a5c7e561ec74e531c30b",
-      "short_youtube": "",
+      "short_youtube": "https://www.youtube.com/shorts/x7Ot4sLgYCg",
       "tokens_cache_ecriture": 151344
     }
   }
