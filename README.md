@@ -18,11 +18,11 @@ Le harness choisit sa méthode : il peut chercher et installer n'importe quel ou
 
 ## Classement saison 1
 
-Saison 1 : harness agentiques généralistes, ceux qu'un entrepreneur utilise au quotidien.
+Saison 1 : les agents généralistes et Claude Code. Le 28/12/2026, avant son essai, Claude Code a rejoint le programme de la saison 1 pour l'épisode 2. Cette décision remplace son affectation provisoire à la saison 2 dans le protocole initial. Les trois épreuves, les consignes et le barème restent identiques.
 
 Modèles : chaque harness fermé tourne avec le modèle de son éditeur, la gamme Opus chez Anthropic et la gamme Sol chez OpenAI, à la version par défaut le jour du test  ; un harness ouvert qui peut se brancher officiellement sur un abonnement Claude ou ChatGPT prend ce modèle, réglé pareil ; les autres harness ouverts tournent sur Kimi K3.1 Pro (effort maximum).
 
-Saison 2 (à confirmer) : harness de code (Claude Code, Codex, OpenCode).
+Saison 2 (à confirmer) : Codex et OpenCode.
 
 <!-- LEADERBOARD:BEGIN -->
 | Rang | Harness | Modèle | Note /10 | 01 | 02 | 03 | Conformité /15 | Temps (min) | Tokens | Coût équiv. API | Relances | Date |
