@@ -28,10 +28,12 @@ Saison 2 (à confirmer) : Codex et OpenCode.
 | Rang | Harness | Modèle | Note /10 | 01 | 02 | 03 | Conformité /15 | Temps (min) | Tokens | Coût équiv. API | Relances | Date |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | [Hermes Agent 1.0.2](results/hermes-agent-opus-20261211/RESULT.md) | Opus 5.5 | **8,2** | 9,0 | 8,0 | 7,5 | 15,0 | 33,0 | 7 233 396 | 7,01 $ | 0 | 2026-12-11 |
-| 2 | [Claude Code 20.3155.2](results/claude-code-opus-20261228/RESULT.md) | Opus 5.5 | **7,2** | 7,0 | 7,0 | 7,5 | 14,3 | 43,0 | 27 444 835 | n/d | 1 | 2026-12-28 |
+| 2 | [Claude Code 20.3155.2](results/claude-code-opus-20261228/RESULT.md) | Opus 5.5 | **7,2** | 7,0 | 7,0 | 7,5 | 14,3 | 43,0 | 27 444 835 | 7,92 $ | 1 | 2026-12-28 |
 <!-- LEADERBOARD:END -->
 
 Note /10 = moyenne des notes de David sur les 3 tâches. Conformité = points de la grille cochés (sur 15). Le coût équivalent API est ce que les tokens auraient coûté au prix public : ce n'est pas le coût réel d'un abonnement.
+
+Les deux essais Opus 5.5 utilisent le même [barème](pricing.json). Le relevé d’Hermes Agent distingue les écritures de cache, incluses dans son coût. Celui de Claude Code ne les détaille pas : son estimation compte le cache déclaré au tarif de lecture. Les deux montants ne sont donc pas directement comparables.
 
 Ce classement est généré par `scripts/update_leaderboard.py` à partir de `results/`. Il n'est jamais modifié à la main.
 

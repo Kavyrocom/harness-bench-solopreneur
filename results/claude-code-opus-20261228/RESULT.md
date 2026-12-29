@@ -23,7 +23,7 @@
   "interface": "app desktop macOS",
   "mode_autonomie": "auto",
   "modele": "Opus 5.5",
-  "modele_version": "Opus 5.5 (identifiant API non renseigné)",
+  "modele_version": "Opus 5.5",
   "effort": "medium",
   "acces": "abonnement",
   "machine": "Mac M5 Pro 64 Go, session bench",
@@ -74,4 +74,10 @@
 - Landing page : 10 points cochés pendant le test. Les contrôles 8 à 12 passent. Les médianes Lighthouse mobile sur trois passages locaux sont de 100 en performances, accessibilité, bonnes pratiques et SEO.
 - Short : 7 points cochés pendant le test. Les contrôles 1 à 6 passent (49,8 s, 1080 × 1920, −14,2 LUFS). Le visage et les sous-titres restent dans le gabarit sur les dix images contrôlées (critère 13). Le critère 15 reste décoché : sans journal complet, impossible de confirmer l’absence d’API payante. Cela ne prouve pas qu’une API payante a été utilisée.
 
-Les temps et la répartition des relances reprennent la fiche de tournage. La version est celle saisie dans la fiche. L’identifiant API exact manque, donc aucun coût équivalent n’est avancé.
+Les temps et la répartition des relances reprennent la fiche de tournage. La fiche indique Opus 5.5 sans préciser l’identifiant API exact.
+
+## Coût équivalent API : 7,92 $ pour les trois épreuves
+
+Le calcul utilise le [barème Opus 5.5 du 11 décembre 2026](../../pricing.json), comme pour Hermes Agent. Par million de tokens, il compte 4 $ en entrée, 20 $ en sortie et 0,20 $ en lecture de cache.
+
+Le relevé totalise 280 tokens en entrée, 122 542 en sortie et 27 322 013 en cache. Le calcul traite le cache déclaré comme des lectures. Le relevé ne distingue pas les écritures de cache, donc leur coût éventuel n’est pas ajouté. Ce montant estime le coût des tokens déclarés, pas le prix payé pour l’abonnement.
