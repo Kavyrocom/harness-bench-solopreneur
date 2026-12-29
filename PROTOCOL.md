@@ -19,13 +19,13 @@ On compare un couple harness + modèle, pas un harness seul : les harness fermé
 | Type de harness | Modèle | Règle |
 |---|---|---|
 | Harness fermé, éditeur Anthropic | gamme Opus, version par défaut le jour du test | effort par défaut |
-| Harness fermé, éditeur OpenAI | GPT-6.2 Sol (`gpt-6.2-sol`) | effort par défaut |
-| Harness ouvert qui peut se brancher sur un abonnement Claude ou ChatGPT par une voie officielle | Opus en priorité, sinon GPT-6.2 Sol (`gpt-6.2-sol`) | mêmes version et effort que le harness fermé de l'éditeur |
+| Harness fermé, éditeur OpenAI | GPT-6.1 Sol (`gpt-6.1-sol`) | effort `medium` |
+| Harness ouvert qui peut se brancher sur un abonnement Claude ou ChatGPT par une voie officielle | Opus en priorité, sinon GPT-6.1 Sol (`gpt-6.1-sol`) | mêmes version et effort que le harness fermé de l'éditeur |
 | Harness ouvert sans abonnement possible | modèle ouvert de la saison | effort maximum |
 
 Les harness fermés tournent avec le gros modèle de leur éditeur. Un solopreneur branche son harness sur l'abonnement qu'il paie déjà : quand un harness ouvert peut utiliser un abonnement Claude ou ChatGPT par une voie officielle (plugin ou connexion publiés par l'éditeur du harness), il tourne avec ce modèle, réglé comme le harness fermé du même éditeur. C'est un avantage réel du harness : il compte. Les autres harness ouverts reçoivent le modèle ouvert de la saison. Chaque résultat note la voie utilisée (plugin et version).
 
-Pour tous les essais avec Sol, la version reste **GPT-6.2 Sol** pendant toute la saison 1. Avant le chrono, vérifie le modèle actif et note sa version exacte dans le résultat. Si le logiciel propose une autre version par défaut, sélectionne GPT-6.2 Sol. Si cette version est indisponible, reporte l'essai.
+Pour tous les essais avec Sol de la saison 1, sélectionne **GPT-6.1 Sol** avec l’effort **`medium`**. Avant de lancer le chrono, vérifie ces deux réglages et note-les dans la fiche de résultat. Si l’un des deux est indisponible, reporte l’essai.
 
 Modèle ouvert de la saison 1 : **Kimi K3.1 Pro (Moonshot AI), effort maximum** (version exacte et fournisseur d'API notés dans chaque résultat).
 
@@ -118,7 +118,7 @@ David enseigne Hermes Agent sur Kavyro et l'utilise tous les jours. Hermes Agent
 
 ## Journal des modifications
 
-- 29/12/2026, avant le premier essai avec Sol : GPT-6.2 Sol remplace la version par défaut du jour pour toute la saison 1. La règle d'effort et les résultats déjà publiés restent inchangés.
+- 29/12/2026, rectificatif : la première publication indiquait GPT-6.2 Sol avec l’effort par défaut. La fiche du premier essai avec Sol indique GPT-6.1 Sol avec l’effort `medium`. Ces deux réglages servent de référence pour tous les essais avec Sol de la saison 1.
 - 11/12/2026, avant le premier essai : ajout de l'étape 00, configuration de l'agent (même prompt pour tous, hors chrono et hors note).
 - Saison 1 : version initiale.
 - 11/12/2026, avant le premier essai : un harness ouvert qui peut utiliser un abonnement Claude ou ChatGPT par une voie officielle tourne avec ce modèle, réglé comme le harness fermé de l'éditeur (Hermes Agent : Opus via le plugin officiel claude-subscription-directsdk). Kimi K3.1 Pro reste le modèle des harness ouverts qui ne le peuvent pas.
