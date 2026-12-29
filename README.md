@@ -20,7 +20,7 @@ Le harness choisit sa méthode : il peut chercher et installer n'importe quel ou
 
 Saison 1 : les agents généralistes et Claude Code. Le 28/12/2026, avant son essai, Claude Code a rejoint le programme de la saison 1 pour l'épisode 2. Cette décision remplace son affectation provisoire à la saison 2 dans le protocole initial. Les trois épreuves, les consignes et le barème restent identiques.
 
-Modèles : chaque harness fermé tourne avec le modèle de son éditeur, la gamme Opus chez Anthropic et la gamme Sol chez OpenAI, à la version par défaut le jour du test  ; un harness ouvert qui peut se brancher officiellement sur un abonnement Claude ou ChatGPT prend ce modèle, réglé pareil ; les autres harness ouverts tournent sur Kimi K3.1 Pro (effort maximum).
+Modèles : chez Anthropic, on utilise la version d’Opus proposée par défaut le jour du test. Chez OpenAI, on garde **GPT-6.2 Sol** pour toute la saison 1. Les harness ouverts qui acceptent officiellement un abonnement Claude ou ChatGPT suivent les mêmes réglages, avec priorité à Opus. Les autres tournent sur Kimi K3.1 Pro (effort maximum).
 
 Saison 2 (à confirmer) : Codex et OpenCode.
 
