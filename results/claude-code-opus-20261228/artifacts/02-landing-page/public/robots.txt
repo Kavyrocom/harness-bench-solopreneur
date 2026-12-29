@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /demandes
+Disallow: /api/
+Sitemap: {{SITE_URL}}/sitemap.xml

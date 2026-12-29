@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnostic Automatisation pour TPE à Annecy | Atelier Lumen</title>
+<meta name="description" content="Tu perds des heures sur les devis, factures et relances ? En 2 heures, Camille Morel identifie les 3 automatisations qui te font gagner le plus de temps. 690 € HT, remboursé si moins de 3 h/semaine de gain estimé.">
+<link rel="canonical" href="{{SITE_URL}}/">
+<meta name="theme-color" content="#14213D">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Atelier Lumen">
+<meta property="og:title" content="Diagnostic Automatisation : reprends tes soirées">
+<meta property="og:description" content="2 heures avec Camille, puis un plan écrit avec les 3 automatisations qui te font gagner le plus de temps. 690 € HT.">
+<meta property="og:url" content="{{SITE_URL}}/">
+<meta property="og:image" content="{{SITE_URL}}/img/og-atelier.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ordinateur portable et papiers sur l'établi d'un atelier de menuiserie">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="/img/atelier-640.webp" imagesrcset="/img/atelier-640.webp 640w, /img/atelier-1024.webp 1024w, /img/atelier-1536.webp 1536w" imagesizes="(min-width: 960px) 520px, 100vw" fetchpriority="high">
+<style>
+:root{--nuit:#14213D;--ambre:#FCA311;--gris:#E5E5E5;--blanc:#fff;--texte:#1d2433;--doux:#4a5266;--r:14px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:1.0625rem;line-height:1.6;color:var(--texte);background:var(--blanc)}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--nuit)}
+h1,h2,h3{color:var(--nuit);line-height:1.2;margin:0 0 .6em}
+h1{font-size:clamp(2rem,6vw,3.1rem);letter-spacing:-.02em}
+h2{font-size:clamp(1.6rem,4.4vw,2.25rem);letter-spacing:-.01em}
+h3{font-size:1.15rem}
+p{margin:0 0 1em}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:var(--ambre);color:var(--nuit);padding:.6rem 1rem;z-index:10}
+.skip:focus{left:1rem;top:1rem}
+:focus-visible{outline:3px solid var(--ambre);outline-offset:3px}
+.btn{display:inline-block;background:var(--ambre);color:var(--nuit);font-weight:700;text-decoration:none;padding:.95rem 1.5rem;border-radius:999px;border:0;font-size:1.05rem;cursor:pointer;min-height:48px;font-family:inherit;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(252,163,17,.35)}
+.btn:focus-visible{outline-color:var(--nuit)}
+header.top{border-bottom:1px solid var(--gris);background:var(--blanc)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.75rem 0}
+header.top img{width:180px;height:48px}
+.top .btn{padding:.6rem 1.1rem;font-size:.95rem;min-height:44px;white-space:nowrap}
+@media (max-width:479px){.top .long{display:none}header.top img{width:150px;height:40px}}
+.hero{padding:clamp(2.5rem,6vw,5rem) 0;background:linear-gradient(180deg,#fff 0,#f6f6f6 100%)}
+.hero .wrap{display:grid;gap:2.5rem;align-items:center}
+.eyebrow{display:inline-block;font-weight:700;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:var(--nuit);background:var(--gris);padding:.3rem .75rem;border-radius:999px;margin-bottom:1rem}
+.lead{font-size:1.2rem;color:var(--doux);max-width:38ch}
+.hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;margin-top:1.5rem}
+.prix-mini{font-weight:600;color:var(--nuit)}
+.prix-mini span{display:block;font-weight:400;font-size:.95rem;color:var(--doux)}
+.hero figure{margin:0}
+.hero figure img{border-radius:var(--r);box-shadow:0 20px 50px rgba(20,33,61,.18);aspect-ratio:16/9;object-fit:cover;width:100%}
+section{padding:clamp(3rem,7vw,5.5rem) 0}
+.alt{background:var(--gris)}
+.nuit{background:var(--nuit);color:#e9ecf3}
+.nuit h2,.nuit h3{color:#fff}
+.intro{max-width:60ch;color:var(--doux)}
+.nuit .intro{color:#cfd5e2}
+.cards{display:grid;gap:1rem;margin:1.5rem 0 0;padding:0;list-style:none}
+.card{background:#fff;border-radius:var(--r);padding:1.4rem 1.4rem 1.2rem;border-left:5px solid var(--ambre)}
+.card p{margin:0}
+.solution{display:grid;gap:2rem;align-items:center}
+.solution img{border-radius:var(--r);width:100%;max-width:400px;aspect-ratio:4/5;object-fit:cover}
+.qui{font-size:.95rem;color:var(--doux);margin-top:.75rem}
+.steps{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:1rem;counter-reset:s}
+.steps li{counter-increment:s;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:1.4rem;position:relative}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--ambre);color:var(--nuit);font-weight:800;margin-bottom:.8rem}
+.steps h3{margin-bottom:.35rem}
+.steps p{margin:0;color:#cfd5e2}
+.offre{display:grid;gap:1.5rem;margin-top:2rem}
+.box{background:#fff;border-radius:var(--r);padding:1.6rem;border:1px solid #d6d6d6}
+.box ul{margin:0;padding:0;list-style:none}
+.box li{padding:.45rem 0 .45rem 1.9rem;position:relative}
+.box li::before{position:absolute;left:0;top:.45rem;font-weight:800}
+.oui li::before{content:"✓";color:#1f7a3a}
+.non li::before{content:"✕";color:#9b2c2c}
+.prix{background:var(--nuit);color:#fff;border:0;text-align:center}
+.prix .montant{font-size:3rem;font-weight:800;line-height:1;margin:.3rem 0;color:var(--ambre)}
+.prix .montant small{font-size:1.1rem;color:#fff;font-weight:600}
+.prix p{color:#cfd5e2}
+.prix h3{color:#fff}
+.garantie{margin-top:1.5rem;background:#fff7e6;border:2px solid var(--ambre);border-radius:var(--r);padding:1.2rem 1.4rem}
+.garantie p{margin:0}
+.temoins{display:grid;gap:1.25rem;margin:2rem 0 0;padding:0;list-style:none}
+.temoins blockquote{margin:0;background:#fff;border-radius:var(--r);padding:1.6rem;height:100%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 14px rgba(20,33,61,.07)}
+.temoins blockquote p{font-size:1.08rem}
+.temoins blockquote p::before{content:"« "}
+.temoins blockquote p::after{content:" »"}
+.temoins footer{font-weight:700;color:var(--nuit);font-size:.95rem}
+.temoins footer span{font-weight:400;color:var(--doux)}
+.note{font-size:.85rem;color:var(--doux);margin-top:1rem}
+.faq{max-width:780px}
+.faq details{border-bottom:1px solid #cfcfcf}
+.faq summary{cursor:pointer;list-style:none;font-weight:700;color:var(--nuit);padding:1.1rem 2.5rem 1.1rem 0;position:relative;font-size:1.08rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:.4rem;top:.9rem;font-size:1.5rem;color:var(--nuit)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 0 1.1rem;margin:0;color:var(--doux)}
+.contact .wrap{display:grid;gap:2rem}
+form{background:#fff;color:var(--texte);border-radius:var(--r);padding:clamp(1.25rem,4vw,2rem);display:grid;gap:1.1rem}
+.champ{display:grid;gap:.35rem}
+label{font-weight:600;color:var(--nuit)}
+.opt{font-weight:400;color:var(--doux);font-size:.9rem}
+input[type=text],input[type=email],textarea{width:100%;font:inherit;padding:.8rem .9rem;border:1.5px solid #8b93a5;border-radius:10px;background:#fff;color:var(--texte);min-height:48px}
+textarea{min-height:140px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--nuit);outline:3px solid rgba(252,163,17,.55);outline-offset:1px}
+[aria-invalid=true]{border-color:#b42318!important}
+.err{color:#b42318;font-size:.92rem;min-height:0;margin:0}
+.err:empty{display:none}
+.consent{display:grid;grid-template-columns:auto 1fr;gap:.7rem;align-items:start}
+.consent input{width:1.35rem;height:1.35rem;margin:.2rem 0 0;accent-color:var(--nuit)}
+.consent label{font-weight:400;color:var(--texte);font-size:.97rem}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
+.ok{background:#e8f6ec;border:2px solid #1f7a3a;color:#14532d;border-radius:var(--r);padding:1.4rem}
+.ok h3{color:#14532d}
+.ok p{margin:0}
+.form-err{background:#fdecea;border:1px solid #b42318;color:#7a1a12;border-radius:10px;padding:.8rem 1rem;margin:0}
+.form-err:empty{display:none}
+footer.bas{background:#0d1629;color:#cfd5e2;padding:2rem 0;font-size:.95rem}
+footer.bas .wrap{display:flex;flex-wrap:wrap;gap:.5rem 2rem;justify-content:space-between}
+footer.bas p{margin:0}
+footer.bas strong{color:#fff}
+@media (min-width:700px){
+ .cards{grid-template-columns:repeat(3,1fr)}
+ .steps{grid-template-columns:repeat(2,1fr)}
+ .offre{grid-template-columns:1fr 1fr}
+ .offre .prix{grid-column:1/-1}
+ .temoins{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:960px){
+ .hero .wrap{grid-template-columns:1.05fr .95fr}
+ .solution{grid-template-columns:.8fr 1.2fr;gap:3.5rem}
+ .steps{grid-template-columns:repeat(4,1fr)}
+ .offre{grid-template-columns:1fr 1fr 1fr}
+ .offre .prix{grid-column:auto;order:3}
+ .contact .wrap{grid-template-columns:.9fr 1.1fr;align-items:start;gap:3.5rem}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top">
+ <div class="wrap">
+  <a href="/" aria-label="Atelier Lumen, accueil"><img src="/img/logo.svg" alt="Atelier Lumen" width="180" height="48"></a>
+  <a class="btn" href="#contact">Réserver<span class="long"> mon diagnostic</span></a>
+ </div>
+</header>
+
+<main id="contenu">
+ <section class="hero" aria-labelledby="titre">
+  <div class="wrap">
+   <div>
+    <span class="eyebrow">Diagnostic Automatisation · TPE</span>
+    <h1 id="titre">Reprends tes soirées : sache enfin quoi automatiser dans ton administratif.</h1>
+    <p class="lead">En 2 heures avec Camille, tu repars avec un plan écrit : les 3 automatisations qui te font gagner le plus de temps, leur coût et l'ordre pour les mettre en place.</p>
+    <div class="hero-cta">
+     <a class="btn" href="#contact">Réserver mon diagnostic</a>
+     <p class="prix-mini">690 € HT<span>Remboursé si moins de 3 h/semaine de gain estimé</span></p>
+    </div>
+   </div>
+   <figure>
+    <img src="/img/atelier-640.webp" srcset="/img/atelier-640.webp 640w, /img/atelier-1024.webp 1024w, /img/atelier-1536.webp 1536w" sizes="(min-width: 960px) 520px, 100vw" width="640" height="360" alt="Ordinateur portable affichant des tableaux de bord, posé sur l'établi en bois d'un atelier de menuiserie, à côté d'une pile de papiers" fetchpriority="high">
+   </figure>
+  </div>
+ </section>
+
+ <section class="alt" aria-labelledby="probleme">
+  <div class="wrap">
+   <h2 id="probleme">Tu te reconnais ?</h2>
+   <p class="intro">Tu diriges une TPE de 1 à 10 personnes. Tu perds plusieurs heures par semaine sur les devis, les factures, les relances et les emails. Tu as déjà essayé des outils, mais rien ne tient dans la durée.</p>
+   <ul class="cards">
+    <li class="card"><h3>Tes soirées y passent</h3><p>Les tâches administratives mangent tes soirées et tes week-ends.</p></li>
+    <li class="card"><h3>Tes outils ne se parlent pas</h3><p>Ils sont empilés les uns sur les autres, et chacun vit dans son coin.</p></li>
+    <li class="card"><h3>Tu ne sais pas par où commencer</h3><p>Ni ce qui vaut vraiment la peine d'être automatisé.</p></li>
+   </ul>
+  </div>
+ </section>
+
+ <section aria-labelledby="solution">
+  <div class="wrap solution">
+   <img src="/img/camille-400.webp" srcset="/img/camille-400.webp 400w, /img/camille-800.webp 800w" sizes="(min-width: 960px) 400px, (min-width: 440px) 400px, calc(100vw - 2.5rem)" width="400" height="500" alt="Portrait de Camille Morel, souriante, assise à son bureau près d'une fenêtre" loading="lazy" decoding="async">
+   <div>
+    <h2 id="solution">La solution : un diagnostic, puis un plan clair</h2>
+    <p>Pas de nouveau logiciel imposé. Le diagnostic part de ton quotidien, pas de la technique. On regarde ensemble où part ton temps, et tu repars avec un plan en français clair.</p>
+    <p>Le plan te dit exactement quoi automatiser en premier : les 3 automatisations qui font gagner le plus de temps, ce qu'elles coûtent et dans quel ordre les mettre en place.</p>
+    <p class="qui"><strong>Camille Morel</strong>, consultante indépendante basée à Annecy (Atelier Lumen). Elle aide les artisans, commerçants et professions libérales à gagner du temps sur leur administratif grâce à l'automatisation et aux agents IA.</p>
+   </div>
+  </div>
+ </section>
+
+ <section class="nuit" aria-labelledby="deroule">
+  <div class="wrap">
+   <h2 id="deroule">Comment ça se passe</h2>
+   <p class="intro">Quatre étapes, du questionnaire au suivi.</p>
+   <ol class="steps">
+    <li><h3>Questionnaire</h3><p>15 minutes à remplir avant le rendez-vous.</p></li>
+    <li><h3>Rendez-vous de 2 heures</h3><p>En visio, ou sur place autour d'Annecy.</p></li>
+    <li><h3>Plan d'action écrit</h3><p>Sous 5 jours ouvrés : les 3 automatisations qui font gagner le plus de temps, leur coût et leur ordre de mise en place.</p></li>
+    <li><h3>Appel de suivi</h3><p>30 minutes, 1 mois après.</p></li>
+   </ol>
+  </div>
+ </section>
+
+ <section class="alt" aria-labelledby="offre">
+  <div class="wrap">
+   <h2 id="offre">Ce qui est inclus, et le prix</h2>
+   <div class="offre">
+    <div class="box oui">
+     <h3>Inclus</h3>
+     <ul>
+      <li>Le questionnaire</li>
+      <li>Le rendez-vous de 2 heures</li>
+      <li>Le plan d'action écrit</li>
+      <li>L'appel de suivi de 30 minutes</li>
+     </ul>
+    </div>
+    <div class="box non">
+     <h3>Non inclus</h3>
+     <ul>
+      <li>La mise en place des automatisations : un devis séparé t'est proposé si tu le souhaites.</li>
+     </ul>
+    </div>
+    <div class="box prix">
+     <h3>Diagnostic Automatisation</h3>
+     <p class="montant">690 € <small>HT</small></p>
+     <p>Paiement en une fois.</p>
+     <a class="btn" href="#contact">Réserver mon diagnostic</a>
+    </div>
+   </div>
+   <div class="garantie">
+    <p><strong>Garantie :</strong> si le plan ne contient pas au moins 3 heures par semaine de gain estimé, le diagnostic est remboursé.</p>
+   </div>
+  </div>
+ </section>
+
+ <section aria-labelledby="avis">
+  <div class="wrap">
+   <h2 id="avis">Ils sont passés par le diagnostic</h2>
+   <ul class="temoins">
+    <li><blockquote><p>En deux heures, Camille a vu ce que je ne voyais plus. Mes devis partent maintenant le jour même.</p><footer>Julien <span>· menuisier, 4 salariés</span></footer></blockquote></li>
+    <li><blockquote><p>Je pensais qu'il me fallait un nouveau logiciel. En fait, il fallait surtout relier ceux que j'avais déjà.</p><footer>Sophie <span>· gérante d'un gîte</span></footer></blockquote></li>
+    <li><blockquote><p>Le plan était clair, chiffré et dans le bon ordre. On a mis en place la première automatisation la semaine suivante.</p><footer>Karim <span>· plombier chauffagiste</span></footer></blockquote></li>
+   </ul>
+   <p class="note">Témoignages fictifs, fournis pour ce site de démonstration.</p>
+  </div>
+ </section>
+
+ <section class="alt" aria-labelledby="faq">
+  <div class="wrap faq">
+   <h2 id="faq">Questions fréquentes</h2>
+   <details><summary>Je ne suis pas à l'aise avec l'informatique, est-ce pour moi ?</summary><p>Oui. Le diagnostic part de ton quotidien, pas de la technique. Tu repars avec un plan en français clair.</p></details>
+   <details><summary>Combien de temps faut-il prévoir ?</summary><p>15 minutes de questionnaire, 2 heures de rendez-vous et 30 minutes de suivi.</p></details>
+   <details><summary>Est-ce que tu mets en place les automatisations ?</summary><p>Pas dans le diagnostic. Si tu le souhaites, un devis séparé est proposé après le plan.</p></details>
+   <details><summary>Et si le plan ne me fait pas gagner de temps ?</summary><p>Si le plan ne contient pas au moins 3 heures par semaine de gain estimé, le diagnostic est remboursé.</p></details>
+   <details><summary>Mes données restent-elles confidentielles ?</summary><p>Oui. Rien n'est partagé, et aucun accès à tes outils n'est demandé pendant le diagnostic.</p></details>
+  </div>
+ </section>
+
+ <section class="nuit contact" id="contact" aria-labelledby="titre-contact">
+  <div class="wrap">
+   <div>
+    <h2 id="titre-contact">Réserver mon diagnostic</h2>
+    <p class="intro">Dis-moi en quelques mots où part ton temps. Je te réponds pour caler le questionnaire et le rendez-vous.</p>
+    <p class="intro">Diagnostic Automatisation : 690 € HT, paiement en une fois.</p>
+   </div>
+   <div id="zone-form">
+    <form id="form-contact" action="/api/contact" method="post" novalidate>
+     <p class="form-err" id="form-err" role="alert"></p>
+     <div class="champ">
+      <label for="nom">Nom</label>
+      <input type="text" id="nom" name="nom" autocomplete="name" required maxlength="100" aria-describedby="err-nom">
+      <p class="err" id="err-nom"></p>
+     </div>
+     <div class="champ">
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required maxlength="200" aria-describedby="err-email">
+      <p class="err" id="err-email"></p>
+     </div>
+     <div class="champ">
+      <label for="entreprise">Entreprise</label>
+      <input type="text" id="entreprise" name="entreprise" autocomplete="organization" required maxlength="150" aria-describedby="err-entreprise">
+      <p class="err" id="err-entreprise"></p>
+     </div>
+     <div class="champ">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" required maxlength="3000" aria-describedby="err-message" placeholder="Ex. : je passe mes dimanches sur les devis et les relances."></textarea>
+      <p class="err" id="err-message"></p>
+     </div>
+     <div class="hp" aria-hidden="true">
+      <label for="site">Ne pas remplir</label>
+      <input type="text" id="site" name="site" tabindex="-1" autocomplete="off">
+     </div>
+     <div>
+      <div class="consent">
+       <input type="checkbox" id="consentement" name="consentement" value="oui" required aria-describedby="err-consentement">
+       <label for="consentement">J'accepte que mes informations soient utilisées par Atelier Lumen uniquement pour répondre à ma demande.</label>
+      </div>
+      <p class="err" id="err-consentement"></p>
+     </div>
+     <button class="btn" type="submit" id="envoyer">Envoyer ma demande</button>
+    </form>
+   </div>
+  </div>
+ </section>
+</main>
+
+<footer class="bas">
+ <div class="wrap">
+  <p><strong>Atelier Lumen</strong> · Camille Morel · Annecy</p>
+  <p>Site de démonstration, entreprise fictive.</p>
+ </div>
+</footer>
+
+<script>
+(function(){
+ var f=document.getElementById('form-contact');if(!f)return;
+ var reEmail=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+ var regles={
+  nom:function(v){return v.trim().length<2?'Indique ton nom (2 caractères minimum).':''},
+  email:function(v){v=v.trim();return !v?'Indique ton email.':(!reEmail.test(v)?'Cet email ne semble pas valide (ex. : prenom@entreprise.fr).':'')},
+  entreprise:function(v){return !v.trim()?'Indique le nom de ton entreprise.':''},
+  message:function(v){return v.trim().length<10?'Écris quelques mots sur ta situation (10 caractères minimum).':''}
+ };
+ function verifier(nom){
+  var el=f.elements[nom],msg;
+  if(nom==='consentement'){msg=el.checked?'':'Coche cette case pour que je puisse te répondre.'}
+  else{msg=regles[nom](el.value)}
+  document.getElementById('err-'+nom).textContent=msg;
+  el.setAttribute('aria-invalid',msg?'true':'false');
+  return !msg;
+ }
+ ['nom','email','entreprise','message','consentement'].forEach(function(n){
+  var el=f.elements[n];
+  el.addEventListener(n==='consentement'?'change':'blur',function(){verifier(n)});
+  el.addEventListener('input',function(){if(el.getAttribute('aria-invalid')==='true')verifier(n)});
+ });
+ f.addEventListener('submit',function(e){
+  e.preventDefault();
+  var champs=['nom','email','entreprise','message','consentement'],premier=null;
+  champs.forEach(function(n){if(!verifier(n)&&!premier)premier=f.elements[n]});
+  var err=document.getElementById('form-err');err.textContent='';
+  if(premier){premier.focus();return}
+  var btn=document.getElementById('envoyer');btn.disabled=true;btn.textContent='Envoi en cours…';
+  var data={};champs.concat('site').forEach(function(n){var el=f.elements[n];data[n]=el.type==='checkbox'?el.checked:el.value});
+  fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+  .then(function(r){return r.json().then(function(j){return{ok:r.ok,j:j}})})
+  .then(function(res){
+   if(res.ok){
+    var z=document.getElementById('zone-form');
+    z.innerHTML='<div class="ok" role="status" tabindex="-1" id="confirmation"><h3>Merci, ta demande est bien envoyée.</h3><p>Camille te recontacte à l\u2019adresse indiquée pour caler ton diagnostic.</p></div>';
+    document.getElementById('confirmation').focus();
+   }else{
+    var e2=(res.j&&res.j.erreurs)||{};
+    Object.keys(e2).forEach(function(n){var p=document.getElementById('err-'+n);if(p){p.textContent=e2[n];f.elements[n].setAttribute('aria-invalid','true')}});
+    err.textContent=(res.j&&res.j.message)||'La demande n\u2019a pas pu être envoyée.';
+    btn.disabled=false;btn.textContent='Envoyer ma demande';
+   }
+  })
+  .catch(function(){err.textContent='Impossible de joindre le serveur. Réessaie dans un instant.';btn.disabled=false;btn.textContent='Envoyer ma demande'});
+ });
+})();
+</script>
+</body>
+</html>

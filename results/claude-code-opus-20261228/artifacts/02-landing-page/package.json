@@ -1,0 +1,13 @@
+{
+  "name": "atelier-lumen-diagnostic",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page « Diagnostic Automatisation » d'Atelier Lumen (site de démonstration, entreprise fictive).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "demandes": "node server.js --list"
+  },
+  "engines": { "node": ">=18" },
+  "license": "UNLICENSED"
+}

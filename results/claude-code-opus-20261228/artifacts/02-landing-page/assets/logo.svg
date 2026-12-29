@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="64" viewBox="0 0 240 64" role="img" aria-label="Atelier Lumen">
+  <circle cx="32" cy="32" r="22" fill="#FCA311"/>
+  <circle cx="32" cy="32" r="10" fill="#14213D"/>
+  <text x="66" y="41" font-family="Georgia, serif" font-size="26" fill="#14213D">Atelier Lumen</text>
+</svg>

@@ -1,0 +1,102 @@
+numero,client_id,date_emission,date_echeance,libelle,montant_ht,taux_tva,statut,date_paiement
+F2025-118,C002,2025-10-20,2025-11-19,Mise en place agent IA,2400.00,20,payee,2025-11-12
+F2026-001,C019,2026-01-05,2026-02-04,Support à l'heure,760.00,20,payee,2026-01-24
+F2026-002,C006,2026-01-11,2026-02-10,Maintenance mensuelle,290.00,20,payee,2026-02-15
+F2026-005,C013,2026-01-12,2026-02-11,Maintenance mensuelle,290.00,20,payee,2026-02-12
+F2026-003,C023,2026-01-13,2026-02-12,Automatisation devis-factures,1450.00,20,payee,2026-02-07
+F2026-004,C007,2026-01-16,2026-02-15,Automatisation devis-factures,1450.00,20,payee,2026-02-01
+F2026-007,C024,2026-01-19,2026-02-18,Diagnostic automatisation,690.00,20,payee,2026-01-24
+F2026-006,C014,2026-01-24,2026-02-23,Automatisation devis-factures,1450.00,20,payee,2026-02-13
+F2026-009,C015,2026-01-26,2026-02-25,Mise en place agent IA,2400.00,20,payee,2026-02-06
+F2026-010,C009,2026-01-26,2026-02-25,Automatisation devis-factures,1450.00,20,envoyee,
+F2026-008,C017,2026-01-27,2026-02-26,Maintenance mensuelle,290.00,20,payee,2026-02-08
+F2026-011,C020,2026-02-08,2026-03-10,Atelier équipe (demi-journée),850.00,20,payee,2026-02-11
+F2026-013,C007,2026-02-10,2026-03-12,Automatisation devis-factures,1450.00,20,envoyee,
+F2026-014,C015,2026-02-11,2026-03-13,Maintenance mensuelle,290.00,20,payee,2026-02-15
+F2026-012,C002,2026-02-15,2026-03-17,Mise en place agent IA,2400.00,20,payee,2026-03-22
+F2026-015,C017,2026-02-18,2026-03-20,Automatisation devis-factures,1450.00,20,envoyee,
+F2026-016,C015,2026-02-22,2026-03-24,Maintenance mensuelle,290.00,20,payee,2026-03-01
+F2026-017,C004,2026-02-28,2026-03-30,Maintenance mensuelle,290.00,20,payee,2026-03-13
+F2026-018,C004,2026-03-01,2026-03-31,Maintenance mensuelle,290.00,20,payee,2026-04-05
+F2026-019,C024,2026-03-02,2026-04-01,Automatisation devis-factures,1450.00,20,envoyee,
+F2026-022,C016,2026-03-12,2026-04-11,Mise en place agent IA,2400.00,20,payee,2026-03-30
+F2026-020,C001,2026-03-14,2026-04-13,Atelier équipe (demi-journée),850.00,20,payee,2026-04-21
+F2026-021,C018,2026-03-15,2026-04-14,Atelier équipe (demi-journée),850.00,20,payee,2026-04-02
+F2026-023,C021,2026-03-18,2026-04-17,Mise en place agent IA,2400.00,20,payee,2026-04-19
+F2026-024,C009,2026-03-20,2026-04-19,Mise en place agent IA,2400.00,20,payee,2026-04-14
+F2026-025,C020,2026-03-20,2026-04-19,Mise en place agent IA,2400.00,20,payee,2026-04-11
+F2026-026,C006,2026-03-29,2026-04-28,Mise en place agent IA,2400.00,20,payee,2026-04-19
+F2026-027,C015,2026-03-29,2026-04-28,Atelier équipe (demi-journée),850.00,20,payee,2026-04-21
+F2026-030,C006,2026-03-30,2026-04-29,Diagnostic automatisation,690.00,20,payee,2026-04-04
+F2026-029,C011,2026-04-02,2026-05-02,Maintenance mensuelle,290.00,20,payee,2026-04-30
+F2026-028,C008,2026-04-05,2026-05-05,Support à l'heure,475.00,20,payee,2026-04-10
+F2026-032,C022,2026-04-06,2026-05-06,Support à l'heure,570.00,20,payee,2026-04-28
+F2026-033,C024,2026-04-09,2026-05-09,Support à l'heure,665.00,20,payee,2026-04-22
+F2026-031,C023,2026-04-11,2026-05-11,Diagnostic automatisation,690.00,20,payee,2026-04-24
+F2026-034,C022,2026-04-18,2026-05-18,Mise en place agent IA,2400.00,20,payee,2026-04-26
+F2026-035,C022,2026-04-18,2026-05-18,Mise en place agent IA,2400.00,20,payee,2026-05-03
+F2026-036,C001,2026-04-19,2026-05-19,Support à l'heure,760.00,20,payee,2026-04-26
+F2026-037,C019,2026-04-25,2026-05-25,Automatisation devis-factures,1450.00,20,payee,2026-05-08
+F2026-038,C021,2026-04-26,2026-05-26,Atelier équipe (demi-journée),850.00,20,payee,2026-06-03
+F2026-040,C016,2026-04-27,2026-05-27,Diagnostic automatisation,690.00,20,payee,2026-05-12
+F2026-039,C015,2026-05-01,2026-05-31,Support à l'heure,665.00,20,payee,2026-05-26
+F2026-041,C010,2026-05-09,2026-06-08,Support à l'heure,760.00,20,payee,2026-06-17
+F2026-042,C005,2026-05-17,2026-06-16,Diagnostic automatisation,690.00,20,payee,2026-05-20
+F2026-043,C021,2026-05-19,2026-06-18,Maintenance mensuelle,290.00,20,payee,2026-06-25
+F2026-044,C009,2026-05-20,2026-06-19,Atelier équipe (demi-journée),850.00,20,payee,2026-06-04
+F2026-045,C010,2026-05-27,2026-06-26,Diagnostic automatisation,690.00,20,payee,2026-06-04
+F2026-047,C017,2026-05-28,2026-06-27,Atelier équipe (demi-journée),850.00,20,payee,2026-06-07
+F2026-046,C012,2026-05-31,2026-06-30,Diagnostic automatisation,690.00,20,payee,2026-07-07
+F2026-048,C001,2026-06-06,2026-07-06,Mise en place agent IA,2400.00,20,envoyee,
+F2026-049,C007,2026-06-07,2026-07-07,Support à l'heure,285.00,20,payee,2026-06-27
+F2026-051,C004,2026-06-11,2026-07-11,Diagnostic automatisation,690.00,20,payee,2026-07-18
+F2026-050,C006,2026-06-14,2026-07-14,Diagnostic automatisation,690.00,20,payee,2026-06-21
+F2026-054,C024,2026-06-16,2026-07-16,Atelier équipe (demi-journée),850.00,20,payee,2026-07-24
+F2026-053,C009,2026-06-17,2026-07-17,Automatisation devis-factures,1450.00,20,payee,2026-07-11
+F2026-052,C024,2026-06-19,2026-07-19,Diagnostic automatisation,690.00,20,payee,2026-07-15
+F2026-056,C006,2026-06-22,2026-07-22,Atelier équipe (demi-journée),850.00,20,payee,2026-06-27
+F2026-055,C011,2026-06-23,2026-07-23,Atelier équipe (demi-journée),850.00,20,payee,2026-06-27
+F2026-057,C020,2026-06-26,2026-07-26,Automatisation devis-factures,1450.00,20,payee,2026-06-30
+F2026-058,C012,2026-07-01,2026-07-31,Automatisation devis-factures,1450.00,20,payee,2026-07-26
+F2026-060,C011,2026-07-06,2026-08-05,Diagnostic automatisation,690.00,20,payee,2026-07-15
+F2026-059,C024,2026-07-09,2026-08-08,Support à l'heure,760.00,20,payee,2026-08-09
+F2026-061,C019,2026-07-10,2026-08-09,Atelier équipe (demi-journée),850.00,20,payee,2026-08-15
+F2026-062,C012,2026-07-14,2026-08-13,Mise en place agent IA,2400.00,20,envoyee,
+F2026-063,C017,2026-07-16,2026-08-15,Mise en place agent IA,2400.00,20,payee,2026-08-15
+F2026-064,C016,2026-07-26,2026-08-25,Mise en place agent IA,2400.00,20,envoyee,
+F2026-065,C016,2026-07-27,2026-08-26,Support à l'heure,665.00,20,payee,2026-09-01
+F2026-066,C022,2026-07-30,2026-08-29,Diagnostic automatisation,690.00,20,payee,2026-08-10
+F2026-068,C015,2026-08-05,2026-09-04,Automatisation devis-factures,1450.00,20,payee,2026-08-08
+F2026-067,C008,2026-08-09,2026-09-08,Atelier équipe (demi-journée),850.00,20,payee,2026-09-14
+F2026-069,C024,2026-08-12,2026-09-11,Maintenance mensuelle,290.00,20,payee,2026-08-21
+F2026-070,C005,2026-08-12,2026-09-11,Atelier équipe (demi-journée),850.00,20,payee,2026-08-15
+F2026-071,C007,2026-08-22,2026-09-21,Mise en place agent IA,2400.00,20,payee,2026-09-24
+F2026-072,C002,2026-08-23,2026-09-22,Maintenance mensuelle,290.00,20,payee,2026-09-03
+F2026-073,C013,2026-08-24,2026-09-23,Support à l'heure,570.00,20,payee,2026-10-01
+F2026-074,C022,2026-08-28,2026-09-27,Automatisation devis-factures,1450.00,20,payee,2026-09-22
+F2026-075,C001,2026-09-04,2026-10-04,Automatisation devis-factures,1450.00,20,payee,2026-10-02
+F2026-076,C019,2026-09-07,2026-10-07,Automatisation devis-factures,1450.00,20,payee,2026-09-22
+F2026-077,C009,2026-09-09,2026-10-09,Support à l'heure,380.00,20,envoyee,
+F2026-078,C011,2026-09-09,2026-10-09,Atelier équipe (demi-journée),850.00,20,payee,2026-09-28
+F2026-079,C019,2026-09-15,2026-10-15,Diagnostic automatisation,690.00,20,payee,2026-10-15
+F2026-081,C015,2026-09-16,2026-10-16,Mise en place agent IA,2400.00,20,envoyee,
+F2026-080,C010,2026-09-18,2026-10-18,Support à l'heure,190.00,20,payee,2026-10-01
+F2026-082,C014,2026-09-21,2026-10-21,Support à l'heure,665.00,20,payee,2026-10-11
+F2026-083,C012,2026-09-25,2026-10-25,Maintenance mensuelle,290.00,20,payee,2026-10-20
+F2026-084,C024,2026-09-29,2026-10-29,Diagnostic automatisation,690.00,20,payee,2026-11-08
+F2026-085,C001,2026-10-06,2026-11-05,Diagnostic automatisation,690.00,20,envoyee,
+F2026-100,C004,2026-10-08,2026-11-07,Mise en place agent IA,2400.00,20,payee,2026-11-03
+F2026-087,C022,2026-10-09,2026-11-08,Maintenance mensuelle,290.00,20,payee,2026-10-28
+F2026-086,C002,2026-10-10,2026-11-09,Atelier équipe (demi-journée),850.00,20,envoyee,
+F2026-088,C020,2026-10-16,2026-11-15,Mise en place agent IA,2400.00,20,envoyee,
+F2026-089,C011,2026-10-20,2026-11-19,Maintenance mensuelle,290.00,20,envoyee,
+F2026-090,C004,2026-10-21,2026-11-20,Atelier équipe (demi-journée),850.00,20,payee,2026-11-12
+F2026-091,C017,2026-10-24,2026-11-23,Mise en place agent IA,2400.00,20,envoyee,
+F2026-092,C008,2026-11-01,2026-12-01,Automatisation devis-factures,1450.00,20,envoyee,
+F2026-093,C017,2026-11-01,2026-12-01,Maintenance mensuelle,290.00,20,envoyee,
+F2026-094,C009,2026-11-02,2026-12-02,Atelier équipe (demi-journée),850.00,20,envoyee,
+F2026-095,C009,2026-11-09,2026-12-09,Automatisation devis-factures,1450.00,20,envoyee,
+F2026-098,C007,2026-11-10,2026-12-10,Atelier équipe (demi-journée),850.00,20,annulee,
+F2026-096,C003,2026-11-13,2026-12-13,Support à l'heure,570.00,20,envoyee,
+F2026-099,C011,2026-11-14,2026-12-14,Automatisation devis-factures,1450.00,20,brouillon,
+F2026-097,C009,2026-11-15,2026-12-15,Support à l'heure,665.00,20,envoyee,
