@@ -12,7 +12,7 @@
 
 [Inventaire des outils avant le test](artifacts/inventaire.txt). Le Business OS utilise Python et SQLite. Au premier lancement, il recrée sa base depuis les CSV fournis. La landing page nécessite Node.js 18 ou plus. La base modifiée pendant le tournage et les demandes de test du formulaire ne sont pas incluses.
 
-Pour le short, Claude indique avoir utilisé faster-whisper pour la transcription, OpenCV pour le recadrage et FFmpeg pour le montage. Le fichier vidéo n’est pas versionné. Son empreinte figure ci-dessous. Le lien YouTube du short brut reste à compléter.
+[Voir le short brut sur YouTube](https://www.youtube.com/shorts/TmNFo8XFGD8). Le fichier a été envoyé sans retouche. Son empreinte avant envoi figure ci-dessous. Claude indique avoir utilisé faster-whisper pour la transcription, OpenCV pour le recadrage et FFmpeg pour le montage.
 
 ```json
 {
@@ -62,7 +62,7 @@ Pour le short, Claude indique avoir utilisé faster-whisper pour la transcriptio
       "note_david": 7.5,
       "statut": "termine",
       "short_sha256": "d250bbc7763a88b5913f01cb0dd4c89dc418dc70040fbda31e6b97196ef5ea45",
-      "short_youtube": ""
+      "short_youtube": "https://www.youtube.com/shorts/TmNFo8XFGD8"
     }
   }
 }
