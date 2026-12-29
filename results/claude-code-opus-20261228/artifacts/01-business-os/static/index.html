@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f3a5f">
+  <title>Business OS · Camille</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Business&nbsp;OS <span class="muted" id="refdate"></span></div>
+    <nav class="tabs" id="tabs">
+      <a href="#/dashboard" data-tab="dashboard"><span class="ico">◧</span><span>Tableau</span></a>
+      <a href="#/pipeline" data-tab="pipeline"><span class="ico">▥</span><span>Pipeline</span></a>
+      <a href="#/clients" data-tab="clients"><span class="ico">☺</span><span>Clients</span></a>
+      <a href="#/factures" data-tab="factures"><span class="ico">€</span><span>Factures</span></a>
+      <a href="#/taches" data-tab="taches"><span class="ico">✓</span><span>Tâches</span></a>
+    </nav>
+  </header>
+  <main id="view" aria-live="polite"><p class="loading">Chargement…</p></main>
+  <div id="toast" role="status"></div>
+  <dialog id="modal"><form method="dialog" id="modal-body"></form></dialog>
+  <script src="/app.js"></script>
+</body>
+</html>

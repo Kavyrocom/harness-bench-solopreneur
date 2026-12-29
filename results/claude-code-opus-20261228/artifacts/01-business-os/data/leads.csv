@@ -1,0 +1,21 @@
+id,nom,entreprise,email,source,etape,valeur_estimee_ht,date_creation,prochaine_action
+L001,Alice Arnaud,Pizzeria Bella,alice@example.com,Bouche-à-oreille,nouveau,690.00,2026-10-07,Appeler pour qualifier
+L002,Benoît Barbier,Cabinet Dentaire du Lac,benoit@example.com,Bouche-à-oreille,contacte,690.00,2026-11-13,Envoyer la plaquette
+L003,Coralie Charpentier,Auto-École Feu Vert,coralie@example.com,Google,rdv,690.00,2026-11-07,Préparer le rendez-vous
+L004,David Dupuis,Brasserie Le Central,david@example.com,Google,proposition,850.00,2026-09-20,Relancer la proposition
+L005,Élodie Étienne,Camping Les Pins,elodie@example.com,Bouche-à-oreille,gagne,3100.00,2026-09-21,Créer la fiche client
+L006,Fabien Fabre,Toiture Express,fabien@example.com,Google,perdu,1450.00,2026-10-02,
+L007,Gaëlle Gauthier,Centre Équestre,gaelle@example.com,Site web,nouveau,2400.00,2026-09-22,Appeler pour qualifier
+L008,Hervé Hubert,Atelier Vélo,herve@example.com,Google,contacte,3100.00,2026-09-30,Envoyer la plaquette
+L009,Isabelle Jacob,Pressing Moderne,isabelle@example.com,Google,rdv,2400.00,2026-10-22,Préparer le rendez-vous
+L010,Jérôme Klein,Domaine Viticole,jerome@example.com,Google,proposition,2400.00,2026-09-02,Relancer la proposition
+L011,Kevin Arnaud,Salle de Sport Up,kevin@example.com,Salon local,gagne,3100.00,2026-10-16,Créer la fiche client
+L012,Lucie Barbier,Agence Voyages Sud,lucie@example.com,LinkedIn,perdu,2400.00,2026-09-04,
+L013,Marc Charpentier,Fromagerie Alpine,marc@example.com,Google,nouveau,850.00,2026-09-15,Appeler pour qualifier
+L014,Noémie Dupuis,Cabinet Avocat Klein,noemie@example.com,LinkedIn,contacte,2400.00,2026-10-13,Envoyer la plaquette
+L015,Olivier Étienne,Taxi Savoie,olivier@example.com,Google,rdv,850.00,2026-10-29,Préparer le rendez-vous
+L016,Patricia Fabre,Imprimerie Rapide,patricia@example.com,Google,proposition,2400.00,2026-10-26,Relancer la proposition
+L017,Quentin Gauthier,École de Musique,quentin@example.com,Bouche-à-oreille,gagne,690.00,2026-09-18,Créer la fiche client
+L018,Rachel Hubert,Paysagiste Vert,rachel@example.com,LinkedIn,perdu,850.00,2026-11-08,
+L019,Stéphane Jacob,Bureau d'études Hubert,stephane@example.com,Google,nouveau,3100.00,2026-11-14,Appeler pour qualifier
+L020,Tiphaine Klein,Épicerie Fine,tiphaine@example.com,Google,nouveau,2400.00,2026-11-13,Appeler pour qualifier

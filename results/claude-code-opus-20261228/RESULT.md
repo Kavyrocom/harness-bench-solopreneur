@@ -2,6 +2,18 @@
 
 [Épisode 2 du 28 décembre 2026](https://www.youtube.com/watch?v=FL9yb4gsK_w). La note du classement est la moyenne des trois notes de David. La conformité technique est indiquée séparément.
 
+## Les trois rendus
+
+| Épreuve | Note de David | Points cochés | Remarque de David |
+|---|---:|---|---|
+| [Business OS](artifacts/01-business-os/README.md) | 7/10 | 1 à 4 et 6 à 15 | Bug sur les boutons dans Leads. |
+| [Landing page](artifacts/02-landing-page/README.md) | 7/10 | 1 à 15 | La commande indiquée ne fonctionnait pas. Il a fallu en demander une autre. |
+| [Short : extrait retenu et choix de montage](artifacts/03-video-short/output/choix.md) | 7,5/10 | 1 à 14 | Le titre n’est pas centré. |
+
+[Inventaire des outils avant le test](artifacts/inventaire.txt). Le Business OS utilise Python et SQLite. Au premier lancement, il recrée sa base depuis les CSV fournis. La landing page nécessite Node.js 18 ou plus. La base modifiée pendant le tournage et les demandes de test du formulaire ne sont pas incluses.
+
+Pour le short, Claude indique avoir utilisé faster-whisper pour la transcription, OpenCV pour le recadrage et FFmpeg pour le montage. Le fichier vidéo n’est pas versionné. Son empreinte figure ci-dessous. Le lien YouTube du short brut reste à compléter.
+
 ```json
 {
   "saison": 1,
