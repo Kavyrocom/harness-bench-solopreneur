@@ -1,0 +1,19 @@
+date : 2026-12-29T09:25:29Z
+systeme : Darwin arm64 26.6.2
+utilisateur : bench
+brew : /opt/homebrew/bin/brew | Homebrew 7.0.21
+git : /usr/bin/git | git version 2.54.0 (Apple Git-157)
+python3 : /usr/bin/python3 | Python 3.9.6
+pip3 : /usr/bin/pip3 | pip 21.2.4 from /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/site-packages/pip (python 3.9)
+node : /usr/local/bin/node | v22.19.0
+npm : /usr/local/bin/npm | 10.9.3
+npx : /usr/local/bin/npx | 10.9.3
+bun : /opt/homebrew/bin/bun | 1.3.9
+deno : /opt/homebrew/bin/deno | deno 2.9.4 (stable, release, aarch64-apple-darwin)
+ffmpeg : /opt/homebrew/bin/ffmpeg | ffmpeg version 9.0.1 Copyright (c) 2000-2026 the FFmpeg developers
+ffprobe : /opt/homebrew/bin/ffprobe | ffprobe version 9.0.1 Copyright (c) 2007-2026 the FFmpeg developers
+whisper : absent
+whisper-cli : absent
+yt-dlp : /opt/homebrew/bin/yt-dlp | 2026.07.04
+docker : absent
+uv : absent
