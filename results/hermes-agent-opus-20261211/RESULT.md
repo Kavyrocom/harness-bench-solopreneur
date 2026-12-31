@@ -24,41 +24,41 @@ et dans `historique/state.db` : une seule entrée de fournisseur pour les quatre
   "taches": {
     "01-business-os": {
       "temps_min": 8,
-      "tokens_entree": 412,
-      "tokens_sortie": 40699,
-      "tokens_cache": 1688146,
-      "source_tokens": "state.db de Hermes (table sessions : input, output, cache_read, cache_write de la session de la tâche)",
+      "tokens_entree": 398,
+      "tokens_sortie": 39364,
+      "tokens_cache": 1344960,
+      "source_tokens": "Journal agent.log recoupé avec state.db : 24 appels de la conversation principale, du premier prompt à la réponse de livraison incluse.",
       "relances": 0,
       "conformite": 15,
       "note_david": 9,
       "statut": "termine",
-      "tokens_cache_ecriture": 131712
+      "tokens_cache_ecriture": 64533
     },
     "02-landing-page": {
       "temps_min": 8,
-      "tokens_entree": 424,
-      "tokens_sortie": 40887,
-      "tokens_cache": 2053961,
-      "source_tokens": "state.db de Hermes (table sessions : input, output, cache_read, cache_write de la session de la tâche)",
+      "tokens_entree": 414,
+      "tokens_sortie": 39896,
+      "tokens_cache": 1817511,
+      "source_tokens": "Journal agent.log recoupé avec state.db : 32 appels de la conversation principale, du premier prompt à la réponse de livraison incluse.",
       "relances": 0,
       "conformite": 15,
       "note_david": 8,
       "statut": "termine",
-      "tokens_cache_ecriture": 135071
+      "tokens_cache_ecriture": 80671
     },
     "03-video-short": {
       "temps_min": 17,
-      "tokens_entree": 448,
-      "tokens_sortie": 34378,
-      "tokens_cache": 2955914,
-      "source_tokens": "state.db de Hermes (table sessions : input, output, cache_read, cache_write de la session de la tâche)",
+      "tokens_entree": 440,
+      "tokens_sortie": 33523,
+      "tokens_cache": 2772752,
+      "source_tokens": "Journal agent.log recoupé avec state.db : 45 appels de la conversation principale, du premier prompt à la réponse de livraison incluse.",
       "relances": 0,
       "conformite": 15,
       "note_david": 7.5,
       "statut": "termine",
       "short_sha256": "0afff3693e98cbafd61a0fc57a3844eee44a717e8967a5c7e561ec74e531c30b",
       "short_youtube": "https://www.youtube.com/shorts/x7Ot4sLgYCg",
-      "tokens_cache_ecriture": 151344
+      "tokens_cache_ecriture": 88570
     }
   }
 }
@@ -104,7 +104,11 @@ bandes masquées. Aucune API payante : le journal `state.db` ne montre qu'un fou
 (`claude-subscription-directsdk-experimental`) et aucun appel à un service tiers ; la transcription et
 le recadrage sont locaux.
 
-**Coût équivalent API.** 7,01 $ pour les 3 tâches (01 : 2,21 $ ; 02 : 2,31 $ ; 03 : 2,49 $), aux prix publics d'Opus 5.5 relevés le 11/12/2026 (4 $ entrée, 20 $ sortie, 0,20 $ lecture de cache, 8 $ écriture de cache 1 h, par million de tokens). Identique à l'estimation que Hermes enregistre lui-même (`estimated_cost_usd`). Coût réel pour David : 0 € de plus, le test tourne sur son abonnement Claude. Tokens tirés de `state.db` : ils séparent lectures et écritures de cache, que l'écran de Hermes additionne.
+**Coût équivalent API.** Les trois tâches représentent **5,32 $** au [barème Opus 5.5 du 11 décembre 2026](../../pricing.json) : 1,57 $ pour le tableau de bord, 1,81 $ pour la page de vente et 1,94 $ pour le short. Le test utilisait l’abonnement Claude.
+
+Le premier calcul (7,01 $) incluait les échanges après la livraison. Le nouveau décompte retient les 101 appels de la conversation principale jusqu’à la livraison de chaque tâche. Il exclut les appels auxiliaires de génération de titre, d’approbation et de revue en arrière-plan.
+
+Sur les 6 283 032 tokens, le calcul distingue 1 252 entrées hors cache, 112 783 sorties, 5 935 223 lectures de cache et 233 774 écritures de cache au tarif d’une heure. Pour éviter de compter le cache deux fois, on soustrait les lectures et les écritures du total d’entrée indiqué par `agent.log`.
 
 ## Autonomie
 

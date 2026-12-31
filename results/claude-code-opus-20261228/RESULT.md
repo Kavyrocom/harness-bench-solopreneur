@@ -76,7 +76,9 @@
 
 Les temps et la répartition des relances reprennent la fiche de tournage. La fiche indique Opus 5.5 sans préciser l’identifiant API exact.
 
-## Coût équivalent API : 7,92 $ pour les trois épreuves
+## Coût équivalent API estimé : 7,92 $ pour les trois épreuves
+
+La fiche de tournage contient les compteurs communiqués par Claude Code. Sans le détail des appels, impossible de vérifier si ces compteurs s’arrêtent exactement à la livraison de chaque tâche. Le calcul conserve donc les chiffres de la fiche.
 
 Le calcul utilise le [barème Opus 5.5 du 11 décembre 2026](../../pricing.json), comme pour Hermes Agent. Par million de tokens, il compte 4 $ en entrée, 20 $ en sortie et 0,20 $ en lecture de cache.
 
