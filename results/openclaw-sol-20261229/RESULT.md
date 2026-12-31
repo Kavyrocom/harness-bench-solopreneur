@@ -20,7 +20,9 @@ Le total des chronos est de **35 min 36 s**. Les sessions se chevauchent. La fic
 
 ## Coût équivalent API
 
-Les trois relevés totalisent 214 766 tokens d’entrée, 81 301 de sortie, 5 005 548 de lecture de cache et zéro écriture enregistrée. Le [barème standard](../../pricing.json) du 29 décembre 2026 donne **1,74 $** pour les 5 301 615 tokens relevés. Il ne s’agit pas d’une facture ni du prix de l’abonnement.
+Du premier prompt à la livraison de chaque tâche, les 95 appels à GPT-6.1 Sol totalisent 174 879 tokens d’entrée hors cache, 78 262 de sortie et 3 627 151 de lecture de cache. Aucune écriture de cache n’est enregistrée. Au [tarif standard du 29 décembre 2026](../../pricing.json), ces 3 880 292 tokens représentent **1,50 $** après arrondi du total. Ce n’est pas le prix de l’abonnement.
+
+La première version indiquait 5 301 615 tokens et 1,74 $. Le relevé incluait des échanges après la livraison, notamment les appels nécessaires pour consulter les compteurs. Le calcul s’arrête ici à la livraison, comme le chronomètre. Les notes et le classement restent inchangés.
 
 ```json
 {
@@ -39,10 +41,10 @@ Les trois relevés totalisent 214 766 tokens d’entrée, 81 301 de sortie, 5 00
   "taches": {
     "01-business-os": {
       "temps_min": 13.4,
-      "tokens_entree": 68744,
-      "tokens_sortie": 33320,
-      "tokens_cache": 1744888,
-      "source_tokens": "Relevé OpenClaw sessions.usage de la fiche de notation, recoupé avec les compteurs des messages assistant du journal local à la borne du relevé.",
+      "tokens_entree": 53133,
+      "tokens_sortie": 32429,
+      "tokens_cache": 1320136,
+      "source_tokens": "Journal local OpenClaw, somme des usages GPT-6.1 Sol du prompt à la réponse de livraison incluse (37 appels), hors échanges de vérification ultérieurs.",
       "relances": 0,
       "conformite": 15,
       "note_david": 7,
@@ -51,10 +53,10 @@ Les trois relevés totalisent 214 766 tokens d’entrée, 81 301 de sortie, 5 00
     },
     "02-landing-page": {
       "temps_min": 8,
-      "tokens_entree": 47340,
-      "tokens_sortie": 20400,
-      "tokens_cache": 728900,
-      "source_tokens": "Relevé OpenClaw sessions.usage de la fiche de notation, recoupé avec les compteurs des messages assistant du journal local à la borne du relevé.",
+      "tokens_entree": 38043,
+      "tokens_sortie": 19338,
+      "tokens_cache": 402141,
+      "source_tokens": "Journal local OpenClaw, somme des usages GPT-6.1 Sol du prompt à la réponse de livraison incluse (17 appels), hors échanges de vérification ultérieurs.",
       "relances": 0,
       "conformite": 15,
       "note_david": 8,
@@ -63,10 +65,10 @@ Les trois relevés totalisent 214 766 tokens d’entrée, 81 301 de sortie, 5 00
     },
     "03-video-short": {
       "temps_min": 14.2,
-      "tokens_entree": 98682,
-      "tokens_sortie": 27581,
-      "tokens_cache": 2531760,
-      "source_tokens": "Relevé OpenClaw sessions.usage de la fiche de notation, recoupé avec les compteurs des messages assistant du journal local à la borne du relevé.",
+      "tokens_entree": 83703,
+      "tokens_sortie": 26495,
+      "tokens_cache": 1904874,
+      "source_tokens": "Journal local OpenClaw, somme des usages GPT-6.1 Sol du prompt à la réponse de livraison incluse (41 appels), hors échanges de vérification ultérieurs.",
       "relances": 0,
       "conformite": 15,
       "note_david": 6.5,
