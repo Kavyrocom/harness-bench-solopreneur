@@ -1,0 +1,25 @@
+id,nom,entreprise,email,telephone,ville,secteur,statut,date_debut,notes
+C001,Julien Martin,Boulangerie du Port,julien.martin@example.com,06 39 98 10 66,Annecy,Artisanat,actif,2026-05-07,
+C002,Sophie Bernard,Garage Martin & Fils,sophie.bernard@example.com,06 39 98 11 47,Valence,Commerce,actif,2025-03-29,
+C003,Karim Haddad,Cabinet Kiné Haddad,karim.haddad@example.com,06 39 98 12 90,Bourg-en-Bresse,Santé,actif,2025-08-24,
+C004,Laura Petit,Fleurs de Laura,laura.petit@example.com,06 39 98 13 62,Valence,Services,actif,2025-04-22,Préfère être contactée par SMS
+C005,Thomas Durand,Menuiserie Durand,thomas.durand@example.com,06 39 98 14 79,Chambéry,Immobilier,actif,2025-09-15,
+C006,Nadia Benali,Studio Pilates Nadia,nadia.benali@example.com,06 39 98 15 93,Aix-les-Bains,Tourisme,inactif,2026-07-08,
+C007,Hugo Moreau,Plomberie Moreau,hugo.moreau@example.com,06 39 98 16 98,Valence,BTP,actif,2026-02-13,
+C008,Claire Lefèvre,Agence Immo Lefèvre,claire.lefevre@example.com,06 39 98 17 36,Mâcon,Restauration,actif,2026-01-21,
+C009,Mehdi Roux,Ferme des Roux,mehdi.roux@example.com,06 39 98 18 83,Grenoble,Artisanat,actif,2025-03-23,Saisonnier : gros volume d'avril à septembre
+C010,Emma Fournier,Traiteur Fournier,emma.fournier@example.com,06 39 98 19 55,Aix-les-Bains,Commerce,actif,2025-04-24,
+C011,Lucas Girard,Optique Girard,lucas.girard@example.com,06 39 98 20 77,Valence,Santé,actif,2025-09-25,
+C012,Inès Bonnet,Salon Bonnet Coiffure,ines.bonnet@example.com,06 39 98 21 14,Aix-les-Bains,Services,actif,2025-09-29,
+C013,Antoine Mercier,Mercier Rénovation,antoine.mercier@example.com,06 39 98 22 13,Chambéry,Immobilier,actif,2025-11-05,
+C014,Sarah Lambert,Gîte Lambert,sarah.lambert@example.com,06 39 98 23 53,Chambéry,Tourisme,actif,2026-04-20,Relancer pour l'avis Google
+C015,Romain Faure,Faure Électricité,romain.faure@example.com,06 39 98 24 27,Grenoble,BTP,actif,2025-05-22,
+C016,Léa Rousseau,Librairie Rousseau,lea.rousseau@example.com,06 39 98 25 69,Valence,Restauration,actif,2025-12-22,
+C017,Yanis Blanc,Blanc Architecture,yanis.blanc@example.com,06 39 98 26 87,Mâcon,Artisanat,actif,2026-02-22,
+C018,Camille Guérin,Guérin Paysages,camille.guerin@example.com,06 39 98 27 21,Aix-les-Bains,Commerce,inactif,2026-03-22,
+C019,Pierre Muller,Muller Transports,pierre.muller@example.com,06 39 98 28 10,Mâcon,Santé,actif,2026-06-28,
+C020,Manon Henry,Cave Henry,manon.henry@example.com,06 39 98 29 86,Annecy,Services,actif,2025-05-25,
+C021,Bastien Roussel,Roussel Photographie,bastien.roussel@example.com,06 39 98 30 35,Lyon,Immobilier,actif,2026-07-05,
+C022,Chloé Nicolas,Nicolas Couverture,chloe.nicolas@example.com,06 39 98 31 92,Bourg-en-Bresse,Tourisme,actif,2026-03-12,
+C023,Samir Perrin,Perrin Conseil RH,samir.perrin@example.com,06 39 98 32 24,Mâcon,BTP,inactif,2026-06-01,
+C024,Pauline Morel,Morel Ébénisterie,pauline.morel@example.com,06 39 98 33 82,Valence,Restauration,actif,2026-03-20,

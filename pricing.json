@@ -16,6 +16,14 @@
       "cache_ecriture": 8,
       "source": "https://platform.claude.com/docs/en/about-claude/pricing (écriture de cache 1 h : 8 $, 5 min : 5 $)",
       "releve": "2026-12-11"
+    },
+    "gpt-6.1-sol": {
+      "entree": 2,
+      "sortie": 10,
+      "cache": 0.1,
+      "cache_ecriture": 2.5,
+      "source": "https://developers.openai.com/api/docs/models/gpt-6.1-sol (tarif standard par million de tokens ; modèle OpenAI relevé dans les trois sessions OpenClaw)",
+      "releve": "2026-12-29"
     }
   }
 }
